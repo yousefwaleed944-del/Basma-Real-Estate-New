@@ -1,0 +1,201 @@
+﻿
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum UnitStatus {\n  AVAILABLE\n  RESERVED\n  SOLD\n}\n\nenum UnitPurpose {
+  SALE
+  RENT
+}
+
+enum UnitType {
+  APARTMENT
+  VILLA
+  TOWNHOUSE
+  TWIN_HOUSE
+  DUPLEX
+  PENTHOUSE
+  STUDIO
+  OFFICE
+  RETAIL
+  CLINIC
+  LAND
+  OTHER
+}
+
+model Developer {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  website   String?
+  phone     String?
+  projects  Project[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([name])
+}
+
+model Project {
+  id             String        @id @default(cuid())
+  name           String
+  slug           String        @unique
+  summary        String?       @db.VarChar(500)
+  description    String?       @db.Text
+  country        String        @default("Egypt")
+  city           String
+  area           String?
+  address        String?
+  latitude       Decimal?      @db.Decimal(10, 7)
+  longitude      Decimal?      @db.Decimal(10, 7)
+  developerId    String?
+  developer      Developer?    @relation(fields: [developerId], references: [id], onDelete: SetNull)
+  status         ProjectStatus @default(DRAFT)
+  featured       Boolean       @default(false)
+  startingPrice  Decimal?      @db.Decimal(15, 2)
+  currency       String        @default("EGP")
+  deliveryDate   DateTime?
+  paymentPlan    String?       @db.Text
+  amenities      String[]      @default([])
+  images         String[]      @default([])
+  brochureUrl    String?
+  seoTitle       String?
+  seoDescription String?       @db.VarChar(320)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  publishedAt    DateTime?
+
+  @@index([status, createdAt])
+  @@index([city, area])
+  @@index([developerId])
+  @@index([startingPrice])
+  @@index([featured, status])
+}
+
+model Unit {
+  id              String   @id @default(cuid())
+  city            String   @default("Ø§Ù„Ù‚Ø§Ù‡Ø±Ø© Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©")
+  address         String?
+  purpose         UnitPurpose @default(SALE)
+  description     String?  @db.Text
+  featured        Boolean  @default(false)
+  type            UnitType @default(APARTMENT)
+  code            String?
+  title           String?
+  bedrooms        Int      @default(0)
+  bathrooms       Int      @default(0)
+  areaSqm         Decimal  @db.Decimal(10, 2)
+  gardenSqm       Decimal? @db.Decimal(10, 2)
+  roofSqm         Decimal? @db.Decimal(10, 2)
+  price           Decimal  @db.Decimal(15, 2)
+  currency        String   @default("EGP")
+  downPayment     Decimal? @db.Decimal(15, 2)
+  installmentText String?  @db.Text
+  floor           Int?
+  finishing       String?
+  available       Boolean   @default(true)
+status          UnitStatus @default(AVAILABLE)
+  images          String[] @default([])
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([city, type])
+  @@index([price])
+  @@index([areaSqm])
+  @@index([available])
+  @@index([status])
+}
+
+model ImportJob {
+  id           String   @id @default(cuid())
+  sourceName   String
+  status       String   @default("PENDING")
+  totalRows    Int      @default(0)
+  importedRows Int      @default(0)
+  failedRows   Int      @default(0)
+  report       Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actor      String
+  action     String
+  entityType String
+  entityId   String?
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actor, createdAt])
+}
+
+enum NewsStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+model NewsCategory {
+  id        String   @id @default(cuid())
+  nameAr    String
+  nameEn    String
+  slug      String   @unique
+  news      News[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([nameAr])
+  @@index([nameEn])
+}
+
+model News {
+  id                String        @id @default(cuid())
+  titleAr           String
+  titleEn           String
+  slug              String        @unique
+  excerptAr         String?       @db.VarChar(500)
+  excerptEn         String?       @db.VarChar(500)
+  contentAr         String        @db.Text
+  contentEn         String        @db.Text
+  coverImageUrl     String?
+  imageAltAr        String?
+  imageAltEn        String?
+  status            NewsStatus    @default(DRAFT)
+  featured          Boolean       @default(false)
+  categoryId        String?
+  category          NewsCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  seoTitleAr        String?
+  seoTitleEn        String?
+  seoDescriptionAr  String?       @db.VarChar(320)
+  seoDescriptionEn  String?       @db.VarChar(320)
+  publishedAt       DateTime?
+  scheduledAt       DateTime?
+  createdBy         String?
+  updatedBy         String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([status, scheduledAt])
+  @@index([categoryId, status])
+  @@index([featured, status, publishedAt])
+  @@index([createdAt])
+}
+
