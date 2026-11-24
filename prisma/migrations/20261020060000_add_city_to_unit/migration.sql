@@ -1,0 +1,2 @@
+ALTER TABLE public."Unit"
+ADD COLUMN IF NOT EXISTS "city" TEXT NOT NULL DEFAULT 'New Cairo';

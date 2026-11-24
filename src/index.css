@@ -1,0 +1,148 @@
+@import url("https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  font-family: "Cairo", sans-serif;
+  color: #101C32;
+  background: #FFFFFF;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Basma Future — Navy, White & Soft Gold */
+  --basma-primary: #101C32;
+  --basma-deep: #101C32;
+  --basma-secondary: #1C304C;
+  --basma-gold: #C6A66B;
+  --basma-lilac: #C6A66B;
+  --basma-white: #FFFFFF;
+  --basma-background: #F5F6F8;
+  --basma-text: #101C32;
+  --basma-muted: #667085;
+  --basma-border: #E3E7ED;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  background: var(--basma-white);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--basma-text);
+  background: var(--basma-white);
+  font-family: "Cairo", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: "Alexandria", "Cairo", sans-serif;
+  letter-spacing: normal;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+select,
+option,
+input {
+  font-family: "Cairo", sans-serif;
+}
+
+select option {
+  color: #101C32;
+  background: #FFFFFF;
+}
+
+::selection {
+  color: #FFFFFF;
+  background: #1C304C;
+}
+
+:focus-visible {
+  outline: 2px solid #C6A66B;
+  outline-offset: 3px;
+}
+
+* {
+  scrollbar-color: #1C304C #F0F2F5;
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Fix dark button text without affecting white backgrounds */
+button[class*="bg-"],
+a[class*="bg-"] {
+  color: #101C32;
+}
+
+/* Dark backgrounds: white text */
+button[class*="bg-[#101C32]"],
+button[class*="bg-[#1C304C]"],
+a[class*="bg-[#101C32]"],
+a[class*="bg-[#1C304C]"],
+button[class*="bg-slate-900"],
+button[class*="bg-slate-950"],
+button[class*="bg-gray-900"],
+button[class*="bg-gray-950"],
+button[class*="bg-indigo-950"],
+a[class*="bg-slate-900"],
+a[class*="bg-slate-950"],
+a[class*="bg-gray-900"],
+a[class*="bg-gray-950"],
+a[class*="bg-indigo-950"] {
+  color: #FFFFFF !important;
+}
+
+/* Preserve readable text on white and light backgrounds */
+button[class*="bg-white"],
+button[class*="bg-gray-50"],
+button[class*="bg-gray-100"],
+a[class*="bg-white"],
+a[class*="bg-gray-50"],
+a[class*="bg-gray-100"] {
+  color: #101C32 !important;
+}
+

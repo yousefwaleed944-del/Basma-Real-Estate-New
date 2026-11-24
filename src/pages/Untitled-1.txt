@@ -1,0 +1,4 @@
+postgresql://hidden:[YOUR-PASSWORD]@hidden:5432//postgres:[YOUR-PASSWORD]@db.onqjmmvnoxuajiuujfob.supabase.co:5432/postgres
+
+
+yousef10010 supabase

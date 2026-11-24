@@ -1,0 +1,9 @@
+PRISMA WORKING COPY NOTES
+
+- schema.prisma is merged from the supplied schema_8x_sync_updated.prisma plus the six Marketing Data Center models and five Marketing enums from the restored archive.
+- The 8X CRM fields on PropertyInquiry are preserved: crmLeadId, crmStatus, crmSyncedAt, crmLastAttemptAt, crmError, and their indexes.
+- All original migration files are preserved byte-for-byte. No migration was generated or applied to any database.
+- The archive contains seven dated migration directories, including 20261031090000_add_erp_foundation.
+- The archive also contains prisma/migrations/migration.sql directly under the migrations folder; Prisma migration history is organized in dated subdirectories, so this root-level SQL file is not a normal dated migration directory.
+- The initial migration SQL file ends with Prisma schema field declarations (installmentAmount, installmentCount, installmentFrequency, maintenanceFee, garageFee, clubFee, contacts) after the SQL statements. This needs careful investigation against the live database and migration history. Do not edit an already-applied migration in place.
+- Before creating or applying a new Marketing migration, compare the merged schema with the live database and inspect _prisma_migrations. No reset or destructive database operation should be used.

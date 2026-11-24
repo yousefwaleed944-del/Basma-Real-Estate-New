@@ -1,0 +1,375 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum UnitPurpose {
+  SALE
+  RENT
+}
+
+enum UnitStatus {
+  AVAILABLE
+  RESERVED
+  SOLD
+}
+
+enum UnitType {
+  APARTMENT
+  VILLA
+  TOWNHOUSE
+  TWIN_HOUSE
+  DUPLEX
+  PENTHOUSE
+  STUDIO
+  OFFICE
+  RETAIL
+  CLINIC
+  LAND
+  OTHER
+}
+
+enum NewsStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+model Developer {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  website   String?
+  phone     String?
+  projects  Project[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([name])
+}
+
+model Project {
+  id             String        @id @default(cuid())
+  name           String
+  slug           String        @unique
+  summary        String?       @db.VarChar(500)
+  description    String?       @db.Text
+  country        String        @default("Egypt")
+  city           String
+  area           String?
+  address        String?
+  latitude       Decimal?      @db.Decimal(10, 7)
+  longitude      Decimal?      @db.Decimal(10, 7)
+  developerId    String?
+  developer      Developer?    @relation(fields: [developerId], references: [id], onDelete: SetNull)
+  status         ProjectStatus @default(DRAFT)
+  featured       Boolean       @default(false)
+  startingPrice  Decimal?      @db.Decimal(15, 2)
+  currency       String        @default("EGP")
+  deliveryDate   DateTime?
+  paymentPlan    String?       @db.Text
+  amenities      String[]      @default([])
+  images         String[]      @default([])
+  brochureUrl    String?
+  seoTitle       String?
+  seoDescription String?       @db.VarChar(320)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  publishedAt    DateTime?
+
+  @@index([status, createdAt])
+  @@index([city, area])
+  @@index([developerId])
+  @@index([startingPrice])
+  @@index([featured, status])
+}
+
+model Unit {
+  id                   String      @id @default(cuid())
+  projectId            String?
+  city                 String      @default("New Cairo")
+  address              String?
+  purpose              UnitPurpose @default(SALE)
+  description          String?     @db.Text
+  featured             Boolean     @default(false)
+  type                 UnitType    @default(APARTMENT)
+  code                 String?
+  title                String?
+  bedrooms             Int         @default(0)
+  bathrooms            Int         @default(0)
+  areaSqm              Decimal     @db.Decimal(10, 2)
+  gardenSqm            Decimal?    @db.Decimal(10, 2)
+  roofSqm              Decimal?    @db.Decimal(10, 2)
+  price                Decimal     @db.Decimal(15, 2)
+  currency             String      @default("EGP")
+  downPayment          Decimal?    @db.Decimal(15, 2)
+  installmentText      String?     @db.Text
+  installmentAmount    Decimal?    @db.Decimal(15, 2)
+  installmentCount     Int?
+  installmentFrequency String?
+  maintenanceFee       Decimal?    @db.Decimal(15, 2)
+  garageFee            Decimal?    @db.Decimal(15, 2)
+  clubFee              Decimal?    @db.Decimal(15, 2)
+  contacts             Json?
+  floor                Int?
+  finishing            String?
+  available            Boolean     @default(true)
+  status               UnitStatus  @default(AVAILABLE)
+  images               String[]    @default([])
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+
+  @@index([projectId])
+  @@index([city, type])
+  @@index([price])
+  @@index([areaSqm])
+  @@index([available])
+  @@index([status])
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CLOSED
+}
+
+model PropertyInquiry {
+  id            String        @id @default(cuid())
+  name          String        @db.VarChar(160)
+  phone         String        @db.VarChar(40)
+  email         String?       @db.VarChar(180)
+  intent        String        @db.VarChar(20)
+  propertyType  String        @db.VarChar(40)
+  preferredArea String        @db.VarChar(180)
+  budgetMin     Decimal?      @db.Decimal(15, 2)
+  budgetMax     Decimal?      @db.Decimal(15, 2)
+  areaMin       Decimal?      @db.Decimal(10, 2)
+  areaMax       Decimal?      @db.Decimal(10, 2)
+  bedrooms      Int?
+  payment       String?       @db.VarChar(40)
+  notes         String?       @db.Text
+  status        InquiryStatus @default(NEW)
+  source        String?       @db.VarChar(80)
+  campaign      String?       @db.VarChar(160)
+  landingPage   String?       @db.VarChar(500)
+  referrer      String?       @db.VarChar(500)
+  utmSource     String?       @db.VarChar(160)
+  utmMedium     String?       @db.VarChar(160)
+  utmCampaign   String?       @db.VarChar(160)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([phone])
+  @@index([source, createdAt])
+}
+
+model ImportJob {
+  id           String   @id @default(cuid())
+  sourceName   String
+  status       String   @default("PENDING")
+  totalRows    Int      @default(0)
+  importedRows Int      @default(0)
+  failedRows   Int      @default(0)
+  report       Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actor      String
+  action     String
+  entityType String
+  entityId   String?
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actor, createdAt])
+}
+
+model NewsCategory {
+  id        String   @id @default(cuid())
+  nameAr    String
+  nameEn    String
+  slug      String   @unique
+  news      News[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([nameAr])
+  @@index([nameEn])
+}
+
+model News {
+  id               String        @id @default(cuid())
+  titleAr          String
+  titleEn          String
+  slug             String        @unique
+  excerptAr        String?       @db.VarChar(500)
+  excerptEn        String?       @db.VarChar(500)
+  contentAr        String        @db.Text
+  contentEn        String        @db.Text
+  contentBlocks    Json?         @db.JsonB
+  coverImageUrl    String?
+  imageAltAr       String?
+  imageAltEn       String?
+  status           NewsStatus    @default(DRAFT)
+  featured         Boolean       @default(false)
+  categoryId       String?
+  category         NewsCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  seoTitleAr       String?
+  seoTitleEn       String?
+  seoDescriptionAr String?       @db.VarChar(320)
+  seoDescriptionEn String?       @db.VarChar(320)
+  publishedAt      DateTime?
+  scheduledAt      DateTime?
+  createdBy        String?
+  updatedBy        String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([status, scheduledAt])
+  @@index([categoryId, status])
+  @@index([featured, status, publishedAt])
+  @@index([createdAt])
+}
+
+// ==============================
+// ERP FOUNDATION MODELS
+// Added without modifying existing website models.
+// ==============================
+
+
+model ErpDepartment {
+  id        String    @id @default(cuid())
+  code      String    @unique @db.VarChar(60)
+  nameAr    String    @db.VarChar(160)
+  nameEn    String    @db.VarChar(160)
+  isActive  Boolean   @default(true)
+  users     ErpUser[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([isActive])
+}
+
+model ErpUser {
+  id                 String         @id @default(cuid())
+  username           String         @unique @db.VarChar(80)
+  email              String?        @unique @db.VarChar(180)
+  displayName        String         @db.VarChar(160)
+  passwordHash       String         @db.VarChar(255)
+  departmentId       String?
+  department         ErpDepartment? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  isActive           Boolean        @default(true)
+  mustChangePassword Boolean        @default(true)
+  lastLoginAt        DateTime?
+  roles              ErpUserRole[]
+  sessions           ErpSession[]
+  auditEvents        ErpAuditLog[]
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  @@index([departmentId, isActive])
+}
+
+model ErpRole {
+  id          String              @id @default(cuid())
+  code        String              @unique @db.VarChar(60)
+  nameAr      String              @db.VarChar(160)
+  nameEn      String              @db.VarChar(160)
+  description String?             @db.Text
+  isSystem    Boolean             @default(false)
+  users       ErpUserRole[]
+  permissions ErpRolePermission[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+}
+
+model ErpPermission {
+  id          String              @id @default(cuid())
+  code        String              @unique @db.VarChar(120)
+  module      String              @db.VarChar(60)
+  action      String              @db.VarChar(40)
+  description String?             @db.VarChar(240)
+  roles       ErpRolePermission[]
+
+  @@unique([module, action])
+}
+
+model ErpUserRole {
+  userId     String
+  roleId     String
+  assignedBy String?
+  assignedAt DateTime @default(now())
+  user       ErpUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       ErpRole  @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+}
+
+model ErpRolePermission {
+  roleId       String
+  permissionId String
+  grantedAt    DateTime      @default(now())
+  role         ErpRole       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   ErpPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+model ErpSession {
+  id         String    @id @default(cuid())
+  userId     String
+  tokenHash  String    @unique @db.VarChar(64)
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  lastSeenAt DateTime?
+  ipAddress  String?   @db.VarChar(64)
+  userAgent  String?   @db.VarChar(500)
+  user       ErpUser   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now())
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt, revokedAt])
+}
+
+model ErpAuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?
+  actor       ErpUser? @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  action      String   @db.VarChar(80)
+  module      String   @db.VarChar(60)
+  entityType  String   @db.VarChar(100)
+  entityId    String?
+  beforeData  Json?
+  afterData   Json?
+  metadata    Json?
+  ipAddress   String?  @db.VarChar(64)
+  userAgent   String?  @db.VarChar(500)
+  createdAt   DateTime @default(now())
+
+  @@index([actorUserId, createdAt])
+  @@index([module, createdAt])
+  @@index([entityType, entityId, createdAt])
+}
