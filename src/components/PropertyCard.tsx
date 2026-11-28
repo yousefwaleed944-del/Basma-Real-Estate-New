@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Building2, ImageOff } from "lucide-react";
+import { Building2 } from "lucide-react";
 import brandLogo from "../assets/future-imprint-logo.png";
 import type { Property } from "../features/properties/property.types";
 import { useI18n } from "../i18n/I18nContext";
