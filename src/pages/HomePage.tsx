@@ -6,7 +6,8 @@ import Footer from "../components/Footer";
 import PropertyCard from "../components/PropertyCard";
 import type { Property } from "../features/properties/property.types";
 import { useI18n } from "../i18n/I18nContext";
-import heroImage from "../assets/images/hero-navy.png";
+import heroImage from "../assets/images/hero-navy-1536.webp";
+import heroImageMobile from "../assets/images/hero-navy-768.webp";
 import WhatsAppButton from "../components/WhatsAppButton";
 const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:4000").replace(/\/$/, "");
 
@@ -144,7 +145,11 @@ export default function HomePage() {
         <section className="relative isolate min-h-[700px] overflow-hidden bg-[#071D49] text-white sm:min-h-[735px] lg:min-h-[780px]">
           <img
             src={heroImage}
+            srcSet={`${heroImageMobile} 768w, ${heroImage} 1536w`}
+            sizes="100vw"
             alt={t("واجهة معمارية لمشروع عقاري", "Architectural real estate development")}
+            width={1536}
+            height={1024}
             fetchPriority="high"
             className="absolute inset-0 -z-30 h-full w-full object-cover object-center"
           />
@@ -156,7 +161,7 @@ export default function HomePage() {
             <div className="max-w-4xl">
               <div className="mb-6 flex items-center gap-3 text-[10px] font-semibold tracking-[0.22em] text-white/75 sm:text-xs">
                 <span className="h-px w-10 bg-white/80" />
-                <span>BASMA MOSTAQBAL · REAL ESTATE</span>
+                <span>FUTURE IMPRINT · REAL ESTATE</span>
               </div>
 
               <h1 className="max-w-4xl text-[clamp(2.45rem,5.6vw,5.1rem)] font-semibold leading-[1.16] tracking-tight">
