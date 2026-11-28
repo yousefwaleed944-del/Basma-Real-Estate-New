@@ -1,0 +1,1 @@
+Use future-imprint-logo-transparent.png for the Navbar and Footer. It is the supplied Future Imprint logo with its white background removed and edges softened. The Footer places it on a white surface for contrast against the navy footer.
