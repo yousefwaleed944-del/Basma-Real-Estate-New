@@ -121,7 +121,7 @@ function InfoCard({ label, value, icon }: { label: string; value: string | numbe
         {icon && <span aria-hidden="true">{icon}</span>}
         <span>{label}</span>
       </div>
-      <p className="mt-2 break-words text-lg font-extrabold text-[#101C32]">{value}</p>
+      <p className="mt-2 break-words text-lg font-extrabold text-[#071D49]">{value}</p>
     </div>
   );
 }
@@ -192,9 +192,9 @@ export default function PropertyDetailsPage() {
 
   if (loading) {
     return (
-      <div dir={direction} className="min-h-screen bg-[#FFFFFF] px-5 py-24 text-center text-[#101C32]">
-        <div className="mx-auto max-w-md rounded-3xl border border-[#E8E7F2] bg-white p-10 shadow-sm">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#E8E7F2] border-t-[#101C32]" />
+      <div dir={direction} className="min-h-screen bg-[#FFFFFF] px-5 py-24 text-center text-[#071D49]">
+        <div className="mx-auto max-w-md rounded-3xl border border-[#E5EAF0] bg-white p-10 shadow-sm">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#E5EAF0] border-t-[#071D49]" />
           <p className="mt-5 font-bold">جارٍ تحميل بيانات العقار...</p>
           <p className="mt-2 text-sm text-slate-500">لحظات ونجهز لك التفاصيل</p>
         </div>
@@ -204,14 +204,14 @@ export default function PropertyDetailsPage() {
 
   if (!unit || !property) {
     return (
-      <div dir={direction} className="min-h-screen bg-[#FFFFFF] text-[#101C32]">
+      <div dir={direction} className="min-h-screen bg-[#FFFFFF] text-[#071D49]">
         <Navbar />
         <main className="mx-auto max-w-4xl px-5 py-24 text-center">
-          <div className="rounded-3xl border border-[#E8E7F2] bg-white px-6 py-14 shadow-sm">
+          <div className="rounded-3xl border border-[#E5EAF0] bg-white px-6 py-14 shadow-sm">
             <div className="text-5xl" aria-hidden="true">⌂</div>
             <h1 className="mt-5 text-3xl font-black text-slate-900">العقار غير موجود</h1>
             <p className="mt-4 leading-7 text-slate-600">العقار المطلوب غير موجود ضمن العقارات المنشورة حاليًا، أو قد يكون غير متاح.</p>
-            <Link to="/properties" className="mt-7 inline-flex rounded-xl bg-[#101C32] px-6 py-3 font-bold text-white transition hover:bg-[#101C32]">
+            <Link to="/properties" className="mt-7 inline-flex rounded-xl bg-[#071D49] px-6 py-3 font-bold text-white transition hover:bg-[#071D49]">
               العودة إلى العقارات
             </Link>
           </div>
@@ -235,22 +235,22 @@ export default function PropertyDetailsPage() {
   const generalWhatsApp = `https://wa.me/${companyWhatsApp}?text=${encodeURIComponent(companyContactMessage)}`;
 
   return (
-    <div dir={direction} className="min-h-screen bg-[#FFFFFF] text-[#101C32]">
+    <div dir={direction} className="min-h-screen bg-[#FFFFFF] text-[#071D49]">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <Link to="/properties" className="inline-flex items-center gap-2 rounded-xl border border-[#E5E4F0] bg-white px-4 py-2.5 text-sm font-bold text-[#101C32] transition hover:border-[#101C32]">
+          <Link to="/properties" className="inline-flex items-center gap-2 rounded-xl border border-[#E5EAF0] bg-white px-4 py-2.5 text-sm font-bold text-[#071D49] transition hover:border-[#071D49]">
             <span aria-hidden="true">→</span> العودة إلى العقارات
           </Link>
           {unit.code && (
-            <span className="rounded-full border border-[#E5E4F0] bg-white px-4 py-2 text-sm font-bold text-slate-600">
+            <span className="rounded-full border border-[#E5EAF0] bg-white px-4 py-2 text-sm font-bold text-slate-600">
               كود العقار: <bdi>{unit.code}</bdi>
             </span>
           )}
         </div>
 
-        <section className="overflow-hidden rounded-3xl border border-[#E8E7F2] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-[#E5EAF0] bg-white shadow-sm">
           <div className="grid lg:grid-cols-[1.25fr_0.75fr]">
             <div className="relative min-w-0 bg-slate-100">
               {currentImage && !imageFailed ? (
@@ -265,23 +265,23 @@ export default function PropertyDetailsPage() {
                 <div className="flex h-72 items-center justify-center bg-gradient-to-br from-[#ECEBFA] to-[#FFFFFF] text-center sm:h-[440px] lg:h-[540px]">
                   <div>
                     <div className="text-6xl" aria-hidden="true">⌂</div>
-                    <p className="mt-3 font-bold text-[#101C32]">صور العقار غير متاحة</p>
+                    <p className="mt-3 font-bold text-[#071D49]">صور العقار غير متاحة</p>
                   </div>
                 </div>
               )}
               <div className="absolute right-4 top-4 flex flex-wrap gap-2">
-                <span className={`rounded-full px-4 py-2 text-sm font-extrabold shadow-sm ${unit.purpose?.toUpperCase() === "RENT" ? "bg-amber-100 text-amber-800" : "bg-white text-[#101C32]"}`}>
+                <span className={`rounded-full px-4 py-2 text-sm font-extrabold shadow-sm ${unit.purpose?.toUpperCase() === "RENT" ? "bg-amber-100 text-amber-800" : "bg-white text-[#071D49]"}`}>
                   {unit.purpose?.toUpperCase() === "RENT" ? "للإيجار" : "للبيع"}
                 </span>
                 <span className={`rounded-full px-4 py-2 text-sm font-extrabold shadow-sm ${unit.available ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}`}>
                   {unit.available ? "متاح الآن" : "غير متاح"}
                 </span>
-                {unit.featured && <span className="rounded-full bg-[#101C32] px-4 py-2 text-sm font-extrabold text-white shadow-sm">عقار مميز</span>}
+                {unit.featured && <span className="rounded-full bg-[#071D49] px-4 py-2 text-sm font-extrabold text-white shadow-sm">عقار مميز</span>}
               </div>
               {images.length > 1 && (
                 <>
-                  <button type="button" aria-label="الصورة السابقة" onClick={() => { setActiveImage((index) => (index - 1 + images.length) % images.length); setImageFailed(false); }} className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-xl font-black text-[#101C32] shadow transition hover:bg-white">‹</button>
-                  <button type="button" aria-label="الصورة التالية" onClick={() => { setActiveImage((index) => (index + 1) % images.length); setImageFailed(false); }} className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-xl font-black text-[#101C32] shadow transition hover:bg-white">›</button>
+                  <button type="button" aria-label="الصورة السابقة" onClick={() => { setActiveImage((index) => (index - 1 + images.length) % images.length); setImageFailed(false); }} className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-xl font-black text-[#071D49] shadow transition hover:bg-white">‹</button>
+                  <button type="button" aria-label="الصورة التالية" onClick={() => { setActiveImage((index) => (index + 1) % images.length); setImageFailed(false); }} className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-xl font-black text-[#071D49] shadow transition hover:bg-white">›</button>
                   <span className="absolute bottom-4 left-4 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white">
                     {activeImage + 1} / {images.length}
                   </span>
@@ -290,8 +290,8 @@ export default function PropertyDetailsPage() {
             </div>
 
             <div className="flex flex-col p-5 sm:p-8 lg:p-9">
-              <p className="text-xs font-black tracking-[0.16em] text-[#7772B5]">BASMA MOSTAQBAL · REAL ESTATE</p>
-              <h1 className="mt-4 text-2xl font-black leading-tight text-[#101C32] sm:text-3xl">{unit.title || "وحدة عقارية"}</h1>
+              <p className="text-xs font-black tracking-[0.16em] text-[#52657E]">BASMA MOSTAQBAL · REAL ESTATE</p>
+              <h1 className="mt-4 text-2xl font-black leading-tight text-[#071D49] sm:text-3xl">{unit.title || "وحدة عقارية"}</h1>
               <p className="mt-3 flex items-start gap-2 leading-7 text-slate-500">
                 <span aria-hidden="true">⌖</span>
                 <span>{unit.city || "مصر"}{unit.address ? `، ${unit.address}` : ""}</span>
@@ -299,11 +299,11 @@ export default function PropertyDetailsPage() {
 
               <div className="mt-7 rounded-2xl bg-[#F4F3FC] p-5">
                 <p className="text-sm font-semibold text-slate-500">{unit.purpose?.toUpperCase() === "RENT" ? "قيمة الإيجار" : "السعر المطلوب"}</p>
-                <p className="mt-2 text-3xl font-black text-[#101C32]">{priceLabel || "السعر عند التواصل"}</p>
+                <p className="mt-2 text-3xl font-black text-[#071D49]">{priceLabel || "السعر عند التواصل"}</p>
                 {downPaymentLabel && (
                   <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E1DFF4] pt-4">
                     <span className="text-sm text-slate-600">المقدم</span>
-                    <span className="font-extrabold text-[#101C32]">{downPaymentLabel}</span>
+                    <span className="font-extrabold text-[#071D49]">{downPaymentLabel}</span>
                   </div>
                 )}
               </div>
@@ -316,13 +316,13 @@ export default function PropertyDetailsPage() {
               </div>
 
               <div className="mt-auto grid gap-3 pt-6 sm:grid-cols-2">
-                <button type="button" onClick={() => setAppointmentOpen(true)} disabled={!unit.available} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#22236B] px-4 py-3 text-center font-extrabold text-white transition hover:bg-[#171441] disabled:cursor-not-allowed disabled:opacity-50">
+                <button type="button" onClick={() => setAppointmentOpen(true)} disabled={!unit.available} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#22236B] px-4 py-3 text-center font-extrabold text-white transition hover:bg-[#071D49] disabled:cursor-not-allowed disabled:opacity-50">
                   <span aria-hidden="true">▣</span> احجز معاينة
                 </button>
-                <a href={generalWhatsApp} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#101C32] px-4 py-3 text-center font-extrabold text-white transition hover:bg-[#101C32]">
+                <a href={generalWhatsApp} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#071D49] px-4 py-3 text-center font-extrabold text-white transition hover:bg-[#071D49]">
                   <span aria-hidden="true">☏</span> استفسر عبر WhatsApp
                 </a>
-                <a href="#property-contacts" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#DCD9F0] bg-white px-4 py-3 text-center font-extrabold text-[#101C32] transition hover:bg-[#F7F6FE]">
+                <a href="#property-contacts" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#DCE4ED] bg-white px-4 py-3 text-center font-extrabold text-[#071D49] transition hover:bg-[#F7F8FA]">
                   بيانات التواصل
                 </a>
               </div>
@@ -332,7 +332,7 @@ export default function PropertyDetailsPage() {
           {images.length > 1 && (
             <div className="grid grid-cols-4 gap-2 border-t border-slate-100 p-3 sm:grid-cols-6 md:grid-cols-8">
               {images.map((image, index) => (
-                <button key={`${image}-${index}`} type="button" onClick={() => { setActiveImage(index); setImageFailed(false); }} aria-label={`عرض الصورة ${index + 1}`} aria-pressed={activeImage === index} className={`overflow-hidden rounded-xl border-2 transition ${activeImage === index ? "border-[#101C32] ring-2 ring-[#101C32]/10" : "border-transparent opacity-75 hover:opacity-100"}`}>
+                <button key={`${image}-${index}`} type="button" onClick={() => { setActiveImage(index); setImageFailed(false); }} aria-label={`عرض الصورة ${index + 1}`} aria-pressed={activeImage === index} className={`overflow-hidden rounded-xl border-2 transition ${activeImage === index ? "border-[#071D49] ring-2 ring-[#071D49]/10" : "border-transparent opacity-75 hover:opacity-100"}`}>
                   <img src={image} alt={`${unit.title || "العقار"} - ${index + 1}`} loading="lazy" className="h-16 w-full object-cover sm:h-20" />
                 </button>
               ))}
@@ -342,9 +342,9 @@ export default function PropertyDetailsPage() {
 
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_340px]">
           <div className="space-y-6">
-            <section className="rounded-3xl border border-[#E8E7F2] bg-white p-5 shadow-sm sm:p-7">
+            <section className="rounded-3xl border border-[#E5EAF0] bg-white p-5 shadow-sm sm:p-7">
               <div className="mb-5 flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#F0EFFB] text-xl text-[#101C32]" aria-hidden="true">▦</span>
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#EEF2F6] text-xl text-[#071D49]" aria-hidden="true">▦</span>
                 <div>
                   <h2 className="text-xl font-black">مواصفات العقار</h2>
                   <p className="mt-1 text-sm text-slate-500">تفاصيل الوحدة المسجلة</p>
@@ -364,9 +364,9 @@ export default function PropertyDetailsPage() {
             </section>
 
             {(unit.description || unit.installmentText || installmentLabel || unit.installmentCount) && (
-              <section className="rounded-3xl border border-[#E8E7F2] bg-white p-5 shadow-sm sm:p-7">
+              <section className="rounded-3xl border border-[#E5EAF0] bg-white p-5 shadow-sm sm:p-7">
                 <div className="mb-5 flex items-center gap-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#F0EFFB] text-xl text-[#101C32]" aria-hidden="true">▤</span>
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#EEF2F6] text-xl text-[#071D49]" aria-hidden="true">▤</span>
                   <div>
                     <h2 className="text-xl font-black">الوصف وخطة السداد</h2>
                     <p className="mt-1 text-sm text-slate-500">معلومات إضافية قبل اتخاذ القرار</p>
@@ -375,7 +375,7 @@ export default function PropertyDetailsPage() {
                 {unit.description && <p className="whitespace-pre-line leading-8 text-slate-600">{unit.description}</p>}
                 {(unit.installmentText || installmentLabel || unit.installmentCount) && (
                   <div className="mt-5 rounded-2xl border border-[#E7E5F5] bg-[#F8F7FE] p-5">
-                    <h3 className="font-extrabold text-[#101C32]">تفاصيل التقسيط</h3>
+                    <h3 className="font-extrabold text-[#071D49]">تفاصيل التقسيط</h3>
                     {unit.installmentText && <p className="mt-2 leading-7 text-slate-600">{unit.installmentText}</p>}
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
                       {installmentLabel && <InfoCard label="قيمة القسط" value={installmentLabel} />}
@@ -388,9 +388,9 @@ export default function PropertyDetailsPage() {
             )}
 
             {(maintenanceLabel || garageLabel || clubLabel) && (
-              <section className="rounded-3xl border border-[#E8E7F2] bg-white p-5 shadow-sm sm:p-7">
+              <section className="rounded-3xl border border-[#E5EAF0] bg-white p-5 shadow-sm sm:p-7">
                 <div className="mb-5 flex items-center gap-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#F0EFFB] text-xl text-[#101C32]" aria-hidden="true">٪</span>
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#EEF2F6] text-xl text-[#071D49]" aria-hidden="true">٪</span>
                   <div>
                     <h2 className="text-xl font-black">المصاريف الإضافية</h2>
                     <p className="mt-1 text-sm text-slate-500">المبالغ المسجلة للعقار</p>
@@ -404,23 +404,23 @@ export default function PropertyDetailsPage() {
               </section>
             )}
 
-            <section id="property-contacts" className="scroll-mt-24 rounded-3xl border border-[#E8E7F2] bg-white p-5 shadow-sm sm:p-7">
+            <section id="property-contacts" className="scroll-mt-24 rounded-3xl border border-[#E5EAF0] bg-white p-5 shadow-sm sm:p-7">
               <div className="mb-5 flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#F0EFFB] text-xl text-[#101C32]" aria-hidden="true">☏</span>
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#EEF2F6] text-xl text-[#071D49]" aria-hidden="true">☏</span>
                 <div>
                   <h2 className="text-xl font-black">جهات التواصل</h2>
                   <p className="mt-1 text-sm text-slate-500">تواصل للاستفسار عن هذا العقار</p>
                 </div>
               </div>
-              <div className="mb-4 rounded-2xl border border-[#DCD9F0] bg-[#F7F7FB] p-4">
-                <p className="text-sm font-bold text-[#29245F]">تواصل مباشرة مع بصمة مستقبل</p>
-                <a href={`tel:${companyPhoneTel}`} dir="ltr" className="mt-2 inline-block text-xl font-black tracking-wide text-[#171441]">
+              <div className="mb-4 rounded-2xl border border-[#DCE4ED] bg-[#F7F8FA] p-4">
+                <p className="text-sm font-bold text-[#071D49]">تواصل مباشرة مع بصمة مستقبل</p>
+                <a href={`tel:${companyPhoneTel}`} dir="ltr" className="mt-2 inline-block text-xl font-black tracking-wide text-[#071D49]">
                   {companyPhoneDisplay}
                 </a>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <a href={`tel:${companyPhoneTel}`} className="rounded-xl border border-[#29245F]/20 bg-white px-4 py-2.5 text-sm font-bold text-[#29245F]">اتصال بالشركة</a>
+                  <a href={`tel:${companyPhoneTel}`} className="rounded-xl border border-[#071D49]/20 bg-white px-4 py-2.5 text-sm font-bold text-[#071D49]">اتصال بالشركة</a>
                   <a href={generalWhatsApp} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white">واتساب الشركة</a>
-                  <button type="button" onClick={() => setAppointmentOpen(true)} disabled={!unit.available} className="rounded-xl bg-[#29245F] px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">تحديد معاينة</button>
+                  <button type="button" onClick={() => setAppointmentOpen(true)} disabled={!unit.available} className="rounded-xl bg-[#071D49] px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">تحديد معاينة</button>
                 </div>
               </div>
               <p className="text-sm leading-7 text-slate-600">
@@ -430,7 +430,7 @@ export default function PropertyDetailsPage() {
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-6">
-            <section className="rounded-3xl border border-[#E8E7F2] bg-white p-5 shadow-sm">
+            <section className="rounded-3xl border border-[#E5EAF0] bg-white p-5 shadow-sm">
               <h2 className="text-lg font-black">ملخص السعر</h2>
               <div className="mt-3">
                 <DetailRow label={unit.purpose?.toUpperCase() === "RENT" ? "الإيجار" : "السعر"} value={priceLabel} />
@@ -440,12 +440,12 @@ export default function PropertyDetailsPage() {
                 <DetailRow label="الجراج" value={garageLabel} />
                 <DetailRow label="النادي" value={clubLabel} />
               </div>
-              <a href={generalWhatsApp} target="_blank" rel="noreferrer" className="mt-5 block rounded-xl bg-[#101C32] px-4 py-3 text-center font-extrabold text-white transition hover:bg-[#101C32]">
+              <a href={generalWhatsApp} target="_blank" rel="noreferrer" className="mt-5 block rounded-xl bg-[#071D49] px-4 py-3 text-center font-extrabold text-white transition hover:bg-[#071D49]">
                 اطلب تفاصيل السعر
               </a>
             </section>
-            <section className="rounded-3xl border border-[#E8E7F2] bg-white p-5 text-sm leading-7 text-slate-500 shadow-sm">
-              <p className="font-bold text-[#101C32]">ملاحظة</p>
+            <section className="rounded-3xl border border-[#E5EAF0] bg-white p-5 text-sm leading-7 text-slate-500 shadow-sm">
+              <p className="font-bold text-[#071D49]">ملاحظة</p>
               <p className="mt-2">الأسعار والمواصفات المعروضة هي البيانات المسجلة لهذا العقار. يُرجى التأكد من التفاصيل النهائية مع فريق المبيعات.</p>
             </section>
           </aside>

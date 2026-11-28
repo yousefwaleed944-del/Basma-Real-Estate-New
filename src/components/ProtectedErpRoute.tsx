@@ -60,8 +60,8 @@ export default function ProtectedErpRoute() {
 
   if (status === "loading" || checkedPath !== location.pathname) {
     return (
-      <main dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F7F7FB]">
-        <p className="text-sm font-semibold text-[#29245F]">جارٍ التحقق من جلسة ERP...</p>
+      <main dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F7F8FA]">
+        <p className="text-sm font-semibold text-[#071D49]">جارٍ التحقق من جلسة ERP...</p>
       </main>
     );
   }
@@ -72,11 +72,11 @@ export default function ProtectedErpRoute() {
 
   if (status === "error") {
     return (
-      <main dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F7F7FB] px-4">
+      <main dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F7F8FA] px-4">
         <section className="w-full max-w-md rounded-2xl border bg-white p-6 text-center">
-          <h1 className="text-lg font-bold text-[#171441]">تعذر الاتصال بنظام ERP</h1>
+          <h1 className="text-lg font-bold text-[#071D49]">تعذر الاتصال بنظام ERP</h1>
           <p className="mt-2 text-sm text-gray-500">تأكد أن الـ Backend يعمل ثم أعد المحاولة.</p>
-          <button onClick={() => setRetry((value) => value + 1)} className="mt-5 rounded-xl bg-[#29245F] px-5 py-3 text-sm font-semibold text-white">
+          <button onClick={() => setRetry((value) => value + 1)} className="mt-5 rounded-xl bg-[#071D49] px-5 py-3 text-sm font-semibold text-white">
             إعادة المحاولة
           </button>
         </section>

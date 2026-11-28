@@ -184,16 +184,16 @@ ${url}
   return (
     <section
       dir={direction}
-      className="rounded-3xl border border-[#E5E4F0] bg-white p-5 shadow-sm md:p-6"
+      className="rounded-3xl border border-[#E5EAF0] bg-white p-5 shadow-sm md:p-6"
     >
       {/* Header */}
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0EFFB] text-[#29245F]">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2F6] text-[#071D49]">
           <Share2 size={22} />
         </span>
 
         <div>
-          <h2 className="text-xl font-black text-[#171441]">
+          <h2 className="text-xl font-black text-[#071D49]">
             Basma Smart Share
           </h2>
 
@@ -218,7 +218,7 @@ ${url}
         readOnly
         value={caption}
         rows={5}
-        className="mt-2 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm leading-7 text-slate-700 outline-none focus:border-[#29245F]"
+        className="mt-2 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm leading-7 text-slate-700 outline-none focus:border-[#071D49]"
       />
 
       {/* Social Buttons */}
@@ -261,7 +261,7 @@ ${url}
               )
             )
           }
-          className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#DCD9F0] px-3 py-3 text-sm font-bold text-[#29245F] transition hover:bg-[#F7F6FE]"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#DCE4ED] px-3 py-3 text-sm font-bold text-[#071D49] transition hover:bg-[#F7F8FA]"
         >
           <Link2 size={17} />
           {t("نسخ الرابط", "Copy link")}
@@ -279,7 +279,7 @@ ${url}
               )
             )
           }
-          className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#DCD9F0] px-3 py-3 text-sm font-bold text-[#29245F] transition hover:bg-[#F7F6FE]"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#DCE4ED] px-3 py-3 text-sm font-bold text-[#071D49] transition hover:bg-[#F7F8FA]"
         >
           <Copy size={17} />
           {t("نسخ الوصف", "Copy caption")}
@@ -289,7 +289,7 @@ ${url}
         <button
           type="button"
           onClick={() => void nativeShare()}
-          className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#29245F] px-3 py-3 text-sm font-bold text-white transition hover:bg-[#171441]"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#071D49] px-3 py-3 text-sm font-bold text-white transition hover:bg-[#071D49]"
         >
           <Share2 size={17} />
           {t("مشاركة", "Share")}

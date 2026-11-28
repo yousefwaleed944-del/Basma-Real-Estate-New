@@ -240,13 +240,13 @@ export default function ProjectsPage() {
   return (
     <div
       dir={direction}
-      className="min-h-screen bg-[#FFFFFF] text-[#101C32]"
+      className="min-h-screen bg-[#FFFFFF] text-[#071D49]"
     >
       <Navbar />
 
       <main>
         {/* Hero Section */}
-        <section className="relative isolate overflow-hidden bg-[#101C32] px-5 pb-20 pt-36 text-white md:pb-28 md:pt-44">
+        <section className="relative isolate overflow-hidden bg-[#071D49] px-5 pb-20 pt-36 text-white md:pb-28 md:pt-44">
           <img
             src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85"
             alt={t(
@@ -256,13 +256,13 @@ export default function ProjectsPage() {
             className="absolute inset-0 -z-30 h-full w-full object-cover"
           />
 
-          <div className="absolute inset-0 -z-20 bg-[#101C32]/75" />
+          <div className="absolute inset-0 -z-20 bg-[#071D49]/75" />
 
-          <div className="absolute inset-0 -z-10 bg-gradient-to-l from-[#101C32]/90 via-[#101C32]/60 to-transparent" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-l from-[#071D49]/90 via-[#071D49]/60 to-transparent" />
 
           <div className="mx-auto max-w-7xl">
-            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-[#C6A66B]">
-              <span className="h-px w-10 bg-[#C6A66B]" />
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-[#A6A9AE]">
+              <span className="h-px w-10 bg-[#A6A9AE]" />
               {t("مشروعات بصمة مستقبل", "BASMA MOSTAQBAL PROJECTS")}
             </p>
 
@@ -283,14 +283,14 @@ export default function ProjectsPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/properties"
-                className="inline-flex min-h-12 items-center justify-center bg-[#C6A66B] px-6 text-sm font-bold text-[#101C32] transition hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center bg-[#A6A9AE] px-6 text-sm font-bold text-[#071D49] transition hover:bg-white"
               >
                 {t("استكشف العقارات", "Explore properties")} ↗
               </Link>
 
               <Link
                 to="/contact"
-                className="inline-flex min-h-12 items-center justify-center border border-white/45 px-6 text-sm font-semibold text-white transition hover:border-[#C6A66B] hover:text-[#C6A66B]"
+                className="inline-flex min-h-12 items-center justify-center border border-white/45 px-6 text-sm font-semibold text-white transition hover:border-[#A6A9AE] hover:text-[#A6A9AE]"
               >
                 {t("تواصل مع فريقنا", "Talk to our team")}
               </Link>
@@ -300,9 +300,9 @@ export default function ProjectsPage() {
 
         {/* Projects Section */}
         <section className="mx-auto max-w-7xl px-5 py-14 md:py-20">
-          <div className="flex flex-col gap-6 border-b border-[#E5E3F0] pb-8 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-6 border-b border-[#E5EAF0] pb-8 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-[10px] font-semibold tracking-[0.28em] text-[#6C68A0]">
+              <p className="text-[10px] font-semibold tracking-[0.28em] text-[#52657E]">
                 CURATED DESTINATIONS
               </p>
 
@@ -320,7 +320,7 @@ export default function ProjectsPage() {
 
             <Link
               to="/properties"
-              className="inline-flex min-h-11 items-center justify-center border border-[#C6A66B] px-5 text-sm font-semibold text-[#101C32] transition hover:bg-[#F0EFFB]"
+              className="inline-flex min-h-11 items-center justify-center border border-[#A6A9AE] px-5 text-sm font-semibold text-[#071D49] transition hover:bg-[#EEF2F6]"
             >
               {t("عرض العقارات المتاحة", "View available properties")} ↗
             </Link>
@@ -343,8 +343,8 @@ export default function ProjectsPage() {
                   aria-pressed={active}
                   className={`min-h-10 border px-5 text-sm font-semibold transition ${
                     active
-                      ? "border-[#101C32] bg-[#101C32] text-white"
-                      : "border-[#E0DFF0] bg-white text-slate-700 hover:border-[#C6A66B]"
+                      ? "border-[#071D49] bg-[#071D49] text-white"
+                      : "border-[#E0DFF0] bg-white text-slate-700 hover:border-[#A6A9AE]"
                   }`}
                 >
                   {t(item.ar, item.en)}
@@ -369,7 +369,7 @@ export default function ProjectsPage() {
 
           {/* Loading */}
           {loading ? (
-            <div className="mt-8 border border-[#E7E5F0] bg-white p-12 text-center text-slate-500">
+            <div className="mt-8 border border-[#E5EAF0] bg-white p-12 text-center text-slate-500">
               {t("جارٍ تحميل المشروعات...", "Loading projects...")}
             </div>
           ) : visibleProjects.length ? (
@@ -377,7 +377,7 @@ export default function ProjectsPage() {
               {visibleProjects.map((project, index) => (
                 <article
                   key={project.id}
-                  className={`group overflow-hidden border border-[#E7E5F0] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                  className={`group overflow-hidden border border-[#E5EAF0] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
                     index === 0 && visibleProjects.length > 2
                       ? "xl:col-span-2"
                       : ""
@@ -397,10 +397,10 @@ export default function ProjectsPage() {
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#101C32]/85 via-[#101C32]/10 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071D49]/85 via-[#071D49]/10 to-transparent" />
 
                     <span
-                      className="absolute top-5 bg-[#101C32]/85 px-4 py-2 text-[11px] font-semibold text-[#C6A66B]"
+                      className="absolute top-5 bg-[#071D49]/85 px-4 py-2 text-[11px] font-semibold text-[#A6A9AE]"
                       style={{
                         [direction === "rtl" ? "right" : "left"]: "20px",
                       }}
@@ -409,7 +409,7 @@ export default function ProjectsPage() {
                     </span>
 
                     <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-7">
-                      <p className="text-xs font-medium text-[#C6A66B]">
+                      <p className="text-xs font-medium text-[#A6A9AE]">
                         {t(project.locationAr, project.locationEn)}
                       </p>
 
@@ -421,7 +421,7 @@ export default function ProjectsPage() {
 
                   <div className="p-6 md:p-7">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-xs font-semibold text-[#101C32]">
+                      <span className="text-xs font-semibold text-[#071D49]">
                         {t(project.statusAr, project.statusEn)}
                       </span>
 
@@ -439,7 +439,7 @@ export default function ProjectsPage() {
 
                     {project.startingPrice !== undefined &&
                       Number.isFinite(project.startingPrice) && (
-                        <p className="mt-3 text-sm font-bold text-[#101C32]">
+                        <p className="mt-3 text-sm font-bold text-[#071D49]">
                           {t("يبدأ من", "Starting from")}{" "}
                           {project.startingPrice.toLocaleString("en-US")}{" "}
                           {t("جنيه", "EGP")}
@@ -451,14 +451,14 @@ export default function ProjectsPage() {
                         to={`/properties?projectId=${encodeURIComponent(
                           project.id,
                         )}&project=${encodeURIComponent(project.nameAr)}`}
-                        className="inline-flex min-h-11 items-center justify-center bg-[#101C32] px-5 text-sm font-semibold text-white transition hover:bg-[#101C32]"
+                        className="inline-flex min-h-11 items-center justify-center bg-[#071D49] px-5 text-sm font-semibold text-white transition hover:bg-[#071D49]"
                       >
                         {t("استكشف الوحدات", "Explore units")} ↗
                       </Link>
 
                       <Link
                         to={`/projects/${encodeURIComponent(project.detailKey)}`}
-                        className="inline-flex min-h-11 items-center justify-center border border-[#D8D6E8] px-5 text-sm font-semibold text-[#101C32] transition hover:border-[#C6A66B]"
+                        className="inline-flex min-h-11 items-center justify-center border border-[#D8D6E8] px-5 text-sm font-semibold text-[#071D49] transition hover:border-[#A6A9AE]"
                       >
                         {t("اطلب التفاصيل", "Request details")}
                       </Link>
@@ -483,7 +483,7 @@ export default function ProjectsPage() {
             </div>
           ) : (
             <div className="mt-8 border border-dashed border-[#D8D6E8] bg-white p-12 text-center">
-              <h3 className="text-xl font-bold text-[#101C32]">
+              <h3 className="text-xl font-bold text-[#071D49]">
                 {t(
                   "لا توجد مشروعات منشورة حاليًا",
                   "No published projects yet",
@@ -500,9 +500,9 @@ export default function ProjectsPage() {
           )}
 
           {/* Bottom CTA */}
-          <div className="mt-10 border border-[#E7E5F0] bg-[#F0EFFB] p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-9">
+          <div className="mt-10 border border-[#E5EAF0] bg-[#EEF2F6] p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-9">
             <div>
-              <p className="text-[10px] font-semibold tracking-[0.25em] text-[#6C68A0]">
+              <p className="text-[10px] font-semibold tracking-[0.25em] text-[#52657E]">
                 YOUR NEXT MOVE
               </p>
 
@@ -523,7 +523,7 @@ export default function ProjectsPage() {
 
             <Link
               to="/request-property"
-              className="mt-5 inline-flex min-h-12 shrink-0 items-center justify-center bg-[#101C32] px-6 text-sm font-bold text-white transition hover:bg-[#101C32] md:mt-0"
+              className="mt-5 inline-flex min-h-12 shrink-0 items-center justify-center bg-[#071D49] px-6 text-sm font-bold text-white transition hover:bg-[#071D49] md:mt-0"
             >
               {t("اطلب عقار بمواصفاتك", "Request a property")} ↗
             </Link>

@@ -55,10 +55,10 @@ export default function AdminLoginPage() {
       dir="rtl"
       className="flex min-h-screen items-center justify-center bg-[#FFFFFF] px-4 py-10"
     >
-      <section className="w-full max-w-md rounded-3xl border border-[#E8E7F2] bg-white p-7 shadow-xl shadow-[#101C32]/5 sm:p-10">
+      <section className="w-full max-w-md rounded-3xl border border-[#E5EAF0] bg-white p-7 shadow-xl shadow-[#071D49]/5 sm:p-10">
         <Link
           to="/"
-          className="mb-8 inline-flex items-center gap-3 text-[#101C32]"
+          className="mb-8 inline-flex items-center gap-3 text-[#071D49]"
         >
           <img
             src="/basma-mostaqbal-logo.png"
@@ -74,11 +74,11 @@ export default function AdminLoginPage() {
           </span>
         </Link>
 
-        <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F0EFFB] text-[#101C32]">
+        <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF2F6] text-[#071D49]">
           <LockKeyhole size={27} />
         </div>
 
-        <h1 className="text-2xl font-bold text-[#101C32]">
+        <h1 className="text-2xl font-bold text-[#071D49]">
           تسجيل دخول الإدارة
         </h1>
         <p className="mt-2 text-sm leading-6 text-gray-500">
@@ -93,7 +93,7 @@ export default function AdminLoginPage() {
             >
               اسم المستخدم
             </label>
-            <div className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 focus-within:border-[#101C32]">
+            <div className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 focus-within:border-[#071D49]">
               <Building2 size={19} className="shrink-0 text-gray-400" />
               <input
                 id="username"
@@ -114,7 +114,7 @@ export default function AdminLoginPage() {
             >
               كلمة المرور
             </label>
-            <div className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 focus-within:border-[#101C32]">
+            <div className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 focus-within:border-[#071D49]">
               <LockKeyhole size={18} className="shrink-0 text-gray-400" />
               <input
                 id="password"
@@ -130,7 +130,7 @@ export default function AdminLoginPage() {
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
                 aria-label={showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
-                className="text-gray-400 hover:text-[#101C32]"
+                className="text-gray-400 hover:text-[#071D49]"
               >
                 {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
               </button>
@@ -149,7 +149,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="min-h-12 w-full rounded-xl bg-[#101C32] px-5 font-semibold text-white transition hover:bg-[#101C32] disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-12 w-full rounded-xl bg-[#071D49] px-5 font-semibold text-white transition hover:bg-[#071D49] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "جارٍ تسجيل الدخول..." : "تسجيل الدخول"}
           </button>

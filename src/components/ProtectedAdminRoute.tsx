@@ -47,7 +47,7 @@ export default function ProtectedAdminRoute() {
     return (
       <div
         dir="rtl"
-        className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-[#101C32]"
+        className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-[#071D49]"
       >
         جارٍ التحقق من جلسة الإدارة...
       </div>

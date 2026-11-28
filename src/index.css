@@ -3,7 +3,7 @@
 
 :root {
   font-family: "Cairo", sans-serif;
-  color: #101C32;
+  color: #071D49;
   background: #FFFFFF;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -11,14 +11,14 @@
   -moz-osx-font-smoothing: grayscale;
 
   /* Basma Future — Navy, White & Soft Gold */
-  --basma-primary: #101C32;
-  --basma-deep: #101C32;
-  --basma-secondary: #1C304C;
-  --basma-gold: #C6A66B;
-  --basma-lilac: #C6A66B;
+  --basma-primary: #071D49;
+  --basma-deep: #071D49;
+  --basma-secondary: #123A68;
+  --basma-gold: #A6A9AE;
+  --basma-lilac: #A6A9AE;
   --basma-white: #FFFFFF;
   --basma-background: #F5F6F8;
-  --basma-text: #101C32;
+  --basma-text: #071D49;
   --basma-muted: #667085;
   --basma-border: #E3E7ED;
 }
@@ -81,22 +81,22 @@ input {
 }
 
 select option {
-  color: #101C32;
+  color: #071D49;
   background: #FFFFFF;
 }
 
 ::selection {
   color: #FFFFFF;
-  background: #1C304C;
+  background: #123A68;
 }
 
 :focus-visible {
-  outline: 2px solid #C6A66B;
+  outline: 2px solid #A6A9AE;
   outline-offset: 3px;
 }
 
 * {
-  scrollbar-color: #1C304C #F0F2F5;
+  scrollbar-color: #123A68 #F0F2F5;
   scrollbar-width: thin;
 }
 
@@ -115,14 +115,14 @@ select option {
 /* Fix dark button text without affecting white backgrounds */
 button[class*="bg-"],
 a[class*="bg-"] {
-  color: #101C32;
+  color: #071D49;
 }
 
 /* Dark backgrounds: white text */
-button[class*="bg-[#101C32]"],
-button[class*="bg-[#1C304C]"],
-a[class*="bg-[#101C32]"],
-a[class*="bg-[#1C304C]"],
+button[class*="bg-[#071D49]"],
+button[class*="bg-[#123A68]"],
+a[class*="bg-[#071D49]"],
+a[class*="bg-[#123A68]"],
 button[class*="bg-slate-900"],
 button[class*="bg-slate-950"],
 button[class*="bg-gray-900"],
@@ -143,6 +143,49 @@ button[class*="bg-gray-100"],
 a[class*="bg-white"],
 a[class*="bg-gray-50"],
 a[class*="bg-gray-100"] {
-  color: #101C32 !important;
+  color: #071D49 !important;
 }
 
+
+
+/* Luxury-modern finish: restrained motion and calm interactive feedback */
+.luxury-reveal {
+  animation: luxury-fade-up 560ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+@keyframes luxury-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-reveal {
+    animation: none !important;
+  }
+}
+
+
+/* Premium surface details */
+:where(input, select, textarea) {
+  min-width: 0;
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline-color: #1765A8;
+}
+
+::placeholder {
+  opacity: 1;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .luxury-image-zoom {
+    transform: scale(1.035);
+  }
+}

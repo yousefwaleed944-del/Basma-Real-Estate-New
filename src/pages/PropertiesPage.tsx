@@ -7,7 +7,7 @@ import type { Property } from "../features/properties/property.types";
 import { useI18n } from "../i18n/I18nContext";
 
 const fieldClass =
-  "mt-2 min-h-[48px] w-full appearance-none border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition hover:border-slate-300 focus:border-[#101C32] focus:ring-2 focus:ring-[#101C32]/10";
+  "mt-2 min-h-[48px] w-full appearance-none border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition hover:border-slate-300 focus:border-[#071D49] focus:ring-2 focus:ring-[#071D49]/10";
 
 const propertyTypes = [
   { value: "all", label: "كل أنواع العقارات" },
@@ -244,12 +244,12 @@ export default function PropertiesPage() {
   };
 
   return (
-    <div dir={direction} className="min-h-screen bg-[#FFFFFF] text-[#101C32]">
+    <div dir={direction} className="min-h-screen bg-[#FFFFFF] text-[#071D49]">
       <Navbar />
 
-      <section className="bg-[#101C32] px-5 py-12 text-white md:py-16">
+      <section className="bg-[#071D49] px-5 py-12 text-white md:py-16">
         <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-semibold tracking-[0.22em] text-[#101C32]">
+          <p className="text-xs font-semibold tracking-[0.22em] text-[#071D49]">
             BASMA MOSTAQBAL · REAL ESTATE
           </p>
           <h1 className="mt-4 text-3xl font-semibold md:text-5xl">{t('ابحث عن عقارك', 'Find Your Property')}</h1>
@@ -266,7 +266,7 @@ export default function PropertiesPage() {
               <h2 className="text-lg font-bold text-slate-800">{t('حدد مواصفات عقارك', 'Set Your Property Preferences')}</h2>
               <p className="mt-1 text-sm text-slate-500">{t('كل الاختيارات هنا بتفلتر النتائج مباشرةً', 'All selections filter results instantly')}</p>
             </div>
-            <button type="button" onClick={resetFilters} className="text-sm font-semibold text-[#101C32] underline underline-offset-4 hover:text-[#101C32]">
+            <button type="button" onClick={resetFilters} className="text-sm font-semibold text-[#071D49] underline underline-offset-4 hover:text-[#071D49]">
               {t('إعادة ضبط البحث', 'Reset Filters')}
             </button>
           </div>
@@ -370,7 +370,7 @@ export default function PropertiesPage() {
             </label>
 
             <div className="flex items-end">
-              <button type="submit" className="min-h-[48px] w-full bg-[#101C32] px-6 py-3 font-bold text-white transition hover:bg-[#101C32] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101C32]">
+              <button type="submit" className="min-h-[48px] w-full bg-[#071D49] px-6 py-3 font-bold text-white transition hover:bg-[#071D49] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#071D49]">
                 {t('بحث عن العقارات', 'Search Properties')}
               </button>
             </div>
@@ -387,7 +387,7 @@ export default function PropertiesPage() {
             {visibleProperties.map((property) => (
               <div key={property.id} className="flex flex-col">
                 <PropertyCard property={property} />
-                <Link to={`/properties/${property.id}`} className="mt-3 rounded-lg border border-slate-300 bg-white px-4 py-3 text-center font-bold text-slate-800 transition hover:border-[#101C32] hover:text-[#101C32]">
+                <Link to={`/properties/${property.id}`} className="mt-3 rounded-lg border border-slate-300 bg-white px-4 py-3 text-center font-bold text-slate-800 transition hover:border-[#071D49] hover:text-[#071D49]">
                   {t('عرض التفاصيل', 'View Details')}
                 </Link>
               </div>
@@ -397,7 +397,7 @@ export default function PropertiesPage() {
           <div className="border border-dashed border-slate-300 bg-white p-10 text-center">
             <h3 className="text-xl font-bold text-slate-800">{t('لا توجد عقارات مطابقة', 'No Matching Properties')}</h3>
             <p className="mt-2 text-slate-500">{t('جرّب تغيير بعض الاختيارات أو أعد ضبط البحث.', 'Try changing your filters or reset your search.')}</p>
-            <button type="button" onClick={resetFilters} className="mt-5 bg-[#101C32] px-5 py-3 font-bold text-white">
+            <button type="button" onClick={resetFilters} className="mt-5 bg-[#071D49] px-5 py-3 font-bold text-white">
               {t('إعادة ضبط البحث', 'Reset Filters')}
             </button>
           </div>

@@ -101,31 +101,31 @@ export default function AppointmentModal({ open, onClose, property, apiBase }: A
             <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-3xl text-emerald-700">✓</div>
             <h3 className="mt-4 text-xl font-black text-slate-900">تم استلام طلب المعاينة</h3>
             <p className="mt-2 leading-7 text-slate-600">شكرًا لك. سيقوم فريق بصمة مستقبل بالتواصل معك لتأكيد الموعد.</p>
-            <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[#29245F] px-8 py-3 font-bold text-white">إغلاق</button>
+            <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[#071D49] px-8 py-3 font-bold text-white">إغلاق</button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <label className="block">
               <span className="mb-1.5 block text-center font-semibold text-slate-700">الاسم</span>
-              <input required maxLength={160} value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" className="min-h-12 w-full rounded-lg border border-slate-300 px-3 text-center outline-none transition focus:border-[#29245F] focus:ring-2 focus:ring-[#29245F]/10" />
+              <input required maxLength={160} value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" className="min-h-12 w-full rounded-lg border border-slate-300 px-3 text-center outline-none transition focus:border-[#071D49] focus:ring-2 focus:ring-[#071D49]/10" />
             </label>
             <label className="block">
               <span className="mb-1.5 block text-center font-semibold text-slate-700">الهاتف</span>
-              <input required type="tel" inputMode="tel" autoComplete="tel" pattern="[0-9+()\\s-]{8,20}" title="أدخل رقم هاتف صحيحًا" value={phone} onChange={(event) => setPhone(event.target.value)} className="min-h-12 w-full rounded-lg border border-slate-300 px-3 text-center outline-none transition focus:border-[#29245F] focus:ring-2 focus:ring-[#29245F]/10" />
+              <input required type="tel" inputMode="tel" autoComplete="tel" pattern="[0-9+()\\s-]{8,20}" title="أدخل رقم هاتف صحيحًا" value={phone} onChange={(event) => setPhone(event.target.value)} className="min-h-12 w-full rounded-lg border border-slate-300 px-3 text-center outline-none transition focus:border-[#071D49] focus:ring-2 focus:ring-[#071D49]/10" />
             </label>
             <label className="block">
               <span className="mb-1.5 block text-center font-semibold text-slate-700">يوم المعاينة</span>
               <span className="relative block">
                 <CalendarDays className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-500" size={19} />
-                <input required type="date" min={today} value={date} onChange={(event) => setDate(event.target.value)} className="min-h-12 w-full rounded-lg border border-slate-300 px-10 text-center outline-none transition focus:border-[#29245F] focus:ring-2 focus:ring-[#29245F]/10" />
+                <input required type="date" min={today} value={date} onChange={(event) => setDate(event.target.value)} className="min-h-12 w-full rounded-lg border border-slate-300 px-10 text-center outline-none transition focus:border-[#071D49] focus:ring-2 focus:ring-[#071D49]/10" />
               </span>
             </label>
             <label className="block">
               <span className="mb-1.5 block text-center font-semibold text-slate-700">الرسالة</span>
-              <textarea rows={3} maxLength={1000} value={message} onChange={(event) => setMessage(event.target.value)} className="w-full resize-y rounded-lg border border-slate-300 p-3 text-center leading-7 outline-none transition focus:border-[#29245F] focus:ring-2 focus:ring-[#29245F]/10" />
+              <textarea rows={3} maxLength={1000} value={message} onChange={(event) => setMessage(event.target.value)} className="w-full resize-y rounded-lg border border-slate-300 p-3 text-center leading-7 outline-none transition focus:border-[#071D49] focus:ring-2 focus:ring-[#071D49]/10" />
             </label>
             {error && <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
-            <button type="submit" disabled={submitting} className="min-h-12 w-full rounded-lg bg-[#22236B] px-5 py-3 text-lg font-bold text-white transition hover:bg-[#171441] disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="submit" disabled={submitting} className="min-h-12 w-full rounded-lg bg-[#22236B] px-5 py-3 text-lg font-bold text-white transition hover:bg-[#071D49] disabled:cursor-not-allowed disabled:opacity-60">
               {submitting ? "جارٍ إرسال الطلب..." : "إرسال طلب المعاينة"}
             </button>
             <p className="text-center text-xs text-slate-500">إرسال الطلب لا يعني تأكيد الموعد؛ سيتواصل معك فريقنا لتأكيده.</p>

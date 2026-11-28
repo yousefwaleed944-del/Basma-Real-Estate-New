@@ -226,43 +226,43 @@ export default function AdminUnitsPage() {
     } finally { setSaving(false); setUploading(false); }
   }
 
-  const inputClass = "mt-2 min-h-11 w-full rounded-xl border border-[#E3E1F0] bg-white px-3 text-sm outline-none transition focus:border-[#6C68A0] focus:ring-2 focus:ring-[#C6A66B]/50";
+  const inputClass = "mt-2 min-h-11 w-full rounded-xl border border-[#DCE4ED] bg-white px-3 text-sm outline-none transition focus:border-[#52657E] focus:ring-2 focus:ring-[#A6A9AE]/50";
   return (
-    <main dir="rtl" className="min-h-screen bg-[#FFFFFF] px-4 py-8 text-[#101C32] sm:px-6 lg:px-8">
+    <main dir="rtl" className="min-h-screen bg-[#FFFFFF] px-4 py-8 text-[#071D49] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <header className="mb-7 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <Link to="/admin/dashboard" className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-[#6C68A0] hover:text-[#101C32]"><ArrowRight size={16} /> العودة للوحة التحكم</Link>
-            <p className="text-sm font-semibold text-[#6C68A0]">إدارة العقارات</p>
+            <Link to="/admin/dashboard" className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-[#52657E] hover:text-[#071D49]"><ArrowRight size={16} /> العودة للوحة التحكم</Link>
+            <p className="text-sm font-semibold text-[#52657E]">إدارة العقارات</p>
             <h1 className="mt-1 text-3xl font-bold">إضافة وحدة عقارية</h1>
             <p className="mt-2 text-sm text-gray-500">أضف وحدة عقارية مستقلة أو اربطها بأحد المشروعات المنشورة.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Link to="/admin/units/import" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#101C32] px-4 py-2 text-sm font-semibold text-white hover:bg-[#101C32]"><FileSpreadsheet size={17} /> استيراد Excel/CSV ورفع الصور</Link>
-            <button type="button" onClick={() => void loadUnits()} disabled={loading} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#DCD9F0] bg-white px-4 py-2 text-sm font-semibold text-[#101C32] hover:bg-[#F0EFFB] disabled:opacity-60"><RefreshCw size={16} className={loading ? "animate-spin" : ""} /> تحديث الوحدات</button>
+            <Link to="/admin/units/import" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#071D49] px-4 py-2 text-sm font-semibold text-white hover:bg-[#071D49]"><FileSpreadsheet size={17} /> استيراد Excel/CSV ورفع الصور</Link>
+            <button type="button" onClick={() => void loadUnits()} disabled={loading} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#DCE4ED] bg-white px-4 py-2 text-sm font-semibold text-[#071D49] hover:bg-[#EEF2F6] disabled:opacity-60"><RefreshCw size={16} className={loading ? "animate-spin" : ""} /> تحديث الوحدات</button>
           </div>
         </header>
 
-        <section className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#DCD9F0] bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <section className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#DCE4ED] bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="rounded-xl bg-[#F0EFFB] p-3 text-[#101C32]"><UploadCloud size={22} /></div>
+            <div className="rounded-xl bg-[#EEF2F6] p-3 text-[#071D49]"><UploadCloud size={22} /></div>
             <div>
               <h2 className="font-bold">إضافة عدد كبير من العقارات مع الصور</h2>
               <p className="mt-1 text-sm leading-6 text-gray-500">ارفع ملف Excel أو CSV للبيانات، ثم أضف صور العقارات بصورة منفصلة من صفحة الاستيراد.</p>
             </div>
           </div>
-          <Link to="/admin/units/import" className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#DCD9F0] px-4 py-2 text-sm font-semibold text-[#101C32] hover:bg-[#F0EFFB]"><FileSpreadsheet size={16} /> فتح الاستيراد</Link>
+          <Link to="/admin/units/import" className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#DCE4ED] px-4 py-2 text-sm font-semibold text-[#071D49] hover:bg-[#EEF2F6]"><FileSpreadsheet size={16} /> فتح الاستيراد</Link>
         </section>
 
         <section className="mb-6 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-[#E8E7F2] bg-white p-5"><div className="flex items-center justify-between text-sm text-gray-500"><span>الوحدات المسجلة</span><Building2 size={21} className="text-[#6C68A0]" /></div><p className="mt-3 text-3xl font-bold">{unitCount}</p></div>
-          <div className="rounded-2xl border border-[#E8E7F2] bg-white p-5"><div className="flex items-center justify-between text-sm text-gray-500"><span>إجمالي الوحدات المسجلة</span><DoorOpen size={21} className="text-[#6C68A0]" /></div><p className="mt-3 text-3xl font-bold">{unitCount}</p></div>
+          <div className="rounded-2xl border border-[#E5EAF0] bg-white p-5"><div className="flex items-center justify-between text-sm text-gray-500"><span>الوحدات المسجلة</span><Building2 size={21} className="text-[#52657E]" /></div><p className="mt-3 text-3xl font-bold">{unitCount}</p></div>
+          <div className="rounded-2xl border border-[#E5EAF0] bg-white p-5"><div className="flex items-center justify-between text-sm text-gray-500"><span>إجمالي الوحدات المسجلة</span><DoorOpen size={21} className="text-[#52657E]" /></div><p className="mt-3 text-3xl font-bold">{unitCount}</p></div>
         </section>
 
-        <section className="mb-6 rounded-2xl border border-[#E8E7F2] bg-white p-5 shadow-sm sm:p-7">
+        <section className="mb-6 rounded-2xl border border-[#E5EAF0] bg-white p-5 shadow-sm sm:p-7">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div><h2 className="text-xl font-bold">إدارة الوحدات المسجلة</h2><p className="mt-1 text-sm text-gray-500">عدّل بيانات الوحدة، أو حدّد عدة وحدات لحذفها دفعة واحدة.</p></div>
-            <select aria-label="تصفية حسب الحالة" value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="min-h-10 rounded-xl border border-[#E3E1F0] bg-white px-3 text-sm">
+            <select aria-label="تصفية حسب الحالة" value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="min-h-10 rounded-xl border border-[#DCE4ED] bg-white px-3 text-sm">
               <option value="ALL">كل الحالات</option><option value="AVAILABLE">متاح</option><option value="RESERVED">محجوز</option><option value="SOLD">مباع</option>
             </select>
           </div>
@@ -279,8 +279,8 @@ export default function AdminUnitsPage() {
                 return <tr key={unit.id} className="border-b border-gray-100">
                   <td className="p-3"><input aria-label={`تحديد ${unit.title || unit.code || unit.id}`} type="checkbox" checked={selectedIds.includes(unit.id)} onChange={() => toggleUnitSelection(unit.id)} /></td>
                   <td className="p-3 font-semibold">{unit.title || unit.code || "عقار بدون اسم"}</td><td className="p-3">{unit.city}</td><td className="p-3">{Number(unit.price || 0).toLocaleString("en-US")} ج.م</td>
-                  <td className="p-3"><select aria-label={`حالة ${unit.title || unit.code || unit.id}`} disabled={busyUnit === unit.id} value={status} onChange={e => void updateUnitStatus(unit, e.target.value as "AVAILABLE" | "RESERVED" | "SOLD")} className="rounded-lg border border-[#E3E1F0] bg-white p-2"><option value="AVAILABLE">متاح</option><option value="RESERVED">محجوز</option><option value="SOLD">مباع</option></select></td>
-                  <td className="p-3"><div className="flex gap-2"><button type="button" disabled={!!busyUnit} onClick={() => startEditUnit(unit)} className="inline-flex items-center gap-1 rounded-lg border border-[#DCD9F0] px-3 py-2 font-semibold text-[#29245F] hover:bg-[#F0EFFB]"><Pencil size={14}/> تعديل</button><button type="button" disabled={!!busyUnit} onClick={() => void deleteUnit(unit)} className="rounded-lg border border-red-200 px-3 py-2 font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50">{busyUnit === unit.id ? "جارٍ التنفيذ..." : "حذف"}</button></div></td>
+                  <td className="p-3"><select aria-label={`حالة ${unit.title || unit.code || unit.id}`} disabled={busyUnit === unit.id} value={status} onChange={e => void updateUnitStatus(unit, e.target.value as "AVAILABLE" | "RESERVED" | "SOLD")} className="rounded-lg border border-[#DCE4ED] bg-white p-2"><option value="AVAILABLE">متاح</option><option value="RESERVED">محجوز</option><option value="SOLD">مباع</option></select></td>
+                  <td className="p-3"><div className="flex gap-2"><button type="button" disabled={!!busyUnit} onClick={() => startEditUnit(unit)} className="inline-flex items-center gap-1 rounded-lg border border-[#DCE4ED] px-3 py-2 font-semibold text-[#071D49] hover:bg-[#EEF2F6]"><Pencil size={14}/> تعديل</button><button type="button" disabled={!!busyUnit} onClick={() => void deleteUnit(unit)} className="rounded-lg border border-red-200 px-3 py-2 font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50">{busyUnit === unit.id ? "جارٍ التنفيذ..." : "حذف"}</button></div></td>
                 </tr>;
               })}</tbody>
             </table></div>
@@ -288,7 +288,7 @@ export default function AdminUnitsPage() {
           )}
         </section>
 
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-[#E8E7F2] bg-white p-5 shadow-sm sm:p-7">
+        <form onSubmit={handleSubmit} className="rounded-2xl border border-[#E5EAF0] bg-white p-5 shadow-sm sm:p-7">
           <div className="mb-6 border-b border-gray-100 pb-4"><h2 className="text-xl font-bold">{editingUnitId ? "تعديل بيانات الوحدة" : "بيانات الوحدة"}</h2><p className="mt-1 text-sm text-gray-500">الحقول المعلّمة بنجمة مطلوبة للحفظ.</p></div>
           {error && <div role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
           {success && <div role="status" className="mb-5 rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-800">{success}</div>}
@@ -316,14 +316,14 @@ export default function AdminUnitsPage() {
               <label className="text-sm font-semibold">مصاريف الجراج بالجنيه<input type="number" min="0" step="0.01" value={form.garageFee} onChange={e => setForm({ ...form, garageFee: e.target.value })} className={inputClass} /></label>
               <label className="text-sm font-semibold">موعد التسليم<input type="date" value={form.deliveryDate} onChange={e => setForm({ ...form, deliveryDate: e.target.value })} className={inputClass} /></label>
               <label className="text-sm font-semibold sm:col-span-2 lg:col-span-3">أرقام التواصل الخاصة بالعقار<textarea rows={3} value={form.contactDetails} onChange={e => setForm({ ...form, contactDetails: e.target.value })} className={`${inputClass} py-3`} placeholder="اسم الموظف | رقم الهاتف — كل جهة اتصال في سطر" /></label>
-              <div className="sm:col-span-2 lg:col-span-3 rounded-xl border border-dashed border-[#DCD9F0] p-4">
+              <div className="sm:col-span-2 lg:col-span-3 rounded-xl border border-dashed border-[#DCE4ED] p-4">
                 <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold"><ImagePlus size={18} /> صور الوحدة (اختياري، حتى 10 صور)<input type="file" accept="image/jpeg,image/png,image/webp" multiple className="block max-w-full text-xs" onChange={e => setImages(Array.from(e.target.files || []).slice(0, 10))} /></label>
                 <p className="mt-2 text-xs text-gray-500">يتم ضغط الصور إلى WebP قبل الرفع، ورفعها بالتوازي لتقليل وقت الانتظار.</p>
                 {images.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{images.map((file, index) => <span key={`${file.name}-${index}`} className="inline-flex items-center gap-2 rounded-lg bg-[#FFFFFF] px-3 py-2 text-xs">{file.name}<button type="button" onClick={() => setImages(current => current.filter((_, i) => i !== index))} aria-label="حذف الصورة"><X size={14}/></button></span>)}</div>}
               </div>
-              <label className="flex items-center gap-3 text-sm font-semibold"><input type="checkbox" checked={form.available} onChange={e => setForm({ ...form, available: e.target.checked })} className="h-4 w-4 accent-[#101C32]" /> الوحدة متاحة للبيع</label>
+              <label className="flex items-center gap-3 text-sm font-semibold"><input type="checkbox" checked={form.available} onChange={e => setForm({ ...form, available: e.target.checked })} className="h-4 w-4 accent-[#071D49]" /> الوحدة متاحة للبيع</label>
             </div>
-            <div className="mt-7 flex flex-wrap justify-end gap-3 border-t border-gray-100 pt-5"><button type="button" onClick={() => { setForm(emptyForm); setImages([]); setEditingUnitId(null); setError(""); setSuccess(""); }} className="min-h-11 rounded-xl border border-gray-200 px-5 text-sm font-semibold text-gray-600 hover:bg-gray-50">مسح الحقول</button><button type="submit" disabled={saving || uploading || !form.city.trim()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#101C32] px-6 text-sm font-semibold text-white hover:bg-[#101C32] disabled:cursor-not-allowed disabled:opacity-60"><Save size={17} />{uploading ? "جارٍ ضغط ورفع الصور..." : saving ? "جارٍ الحفظ..." : editingUnitId ? "حفظ التعديلات" : "حفظ الوحدة العقارية"}</button></div>
+            <div className="mt-7 flex flex-wrap justify-end gap-3 border-t border-gray-100 pt-5"><button type="button" onClick={() => { setForm(emptyForm); setImages([]); setEditingUnitId(null); setError(""); setSuccess(""); }} className="min-h-11 rounded-xl border border-gray-200 px-5 text-sm font-semibold text-gray-600 hover:bg-gray-50">مسح الحقول</button><button type="submit" disabled={saving || uploading || !form.city.trim()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#071D49] px-6 text-sm font-semibold text-white hover:bg-[#071D49] disabled:cursor-not-allowed disabled:opacity-60"><Save size={17} />{uploading ? "جارٍ ضغط ورفع الصور..." : saving ? "جارٍ الحفظ..." : editingUnitId ? "حفظ التعديلات" : "حفظ الوحدة العقارية"}</button></div>
           </>}
         </form>
       </div>

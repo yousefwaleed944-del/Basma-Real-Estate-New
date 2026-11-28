@@ -38,16 +38,16 @@ export default function NewsDetailPage() {
   const content = article ? (isArabic ? article.contentAr : article.contentEn || article.contentAr) : "";
   const excerpt = article ? (isArabic ? article.excerptAr : article.excerptEn || article.excerptAr) : "";
   const blocks = article?.contentBlocks || [];
-  return <div dir={direction} className="min-h-screen bg-[#FFFFFF] text-[#101C32]"><Navbar/><main className="pb-16 pt-28 sm:pt-36">
+  return <div dir={direction} className="min-h-screen bg-[#FFFFFF] text-[#071D49]"><Navbar/><main className="pb-16 pt-28 sm:pt-36">
     <div className="mx-auto max-w-5xl px-4 sm:px-7">
-      <Link to="/news" className="inline-flex items-center gap-2 text-sm font-bold text-[#625BD0] hover:underline">→ {t("العودة للأخبار", "Back to news")}</Link>
-      {loading ? <p className="py-20 text-center">جارٍ تحميل الخبر...</p> : error || !article ? <p role="alert" className="mt-6 rounded-xl bg-red-50 p-5 text-red-700">{error || "الخبر غير موجود."}</p> : <article className="mt-6 overflow-hidden rounded-3xl border border-[#E7E5F2] bg-white shadow-sm">
-        {article.coverImageUrl && <img src={article.coverImageUrl} alt={title} className="max-h-[620px] w-full bg-[#F0EEFF] object-cover"/>}
+      <Link to="/news" className="inline-flex items-center gap-2 text-sm font-bold text-[#1765A8] hover:underline">→ {t("العودة للأخبار", "Back to news")}</Link>
+      {loading ? <p className="py-20 text-center">جارٍ تحميل الخبر...</p> : error || !article ? <p role="alert" className="mt-6 rounded-xl bg-red-50 p-5 text-red-700">{error || "الخبر غير موجود."}</p> : <article className="mt-6 overflow-hidden rounded-3xl border border-[#E5EAF0] bg-white shadow-sm">
+        {article.coverImageUrl && <img src={article.coverImageUrl} alt={title} className="max-h-[620px] w-full bg-[#EEF2F6] object-cover"/>}
         <div className="px-5 py-7 sm:px-10 sm:py-10">
-          {article.category && <p className="text-sm font-extrabold text-[#625BD0]">{isArabic ? article.category.nameAr : article.category.nameEn}</p>}
+          {article.category && <p className="text-sm font-extrabold text-[#1765A8]">{isArabic ? article.category.nameAr : article.category.nameEn}</p>}
           <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl md:text-5xl">{title}</h1>
           {article.publishedAt && <p className="mt-4 text-sm text-slate-500">{new Date(article.publishedAt).toLocaleDateString(isArabic ? "ar-EG" : "en-US", { year: "numeric", month: "long", day: "numeric" })}</p>}
-          {excerpt && <p className="mt-6 border-r-4 border-[#625BD0] bg-[#F8F7FC] px-4 py-4 text-lg font-medium leading-9 text-slate-700">{excerpt}</p>}
+          {excerpt && <p className="mt-6 border-r-4 border-[#1765A8] bg-[#F7F8FA] px-4 py-4 text-lg font-medium leading-9 text-slate-700">{excerpt}</p>}
           <div className="mt-8 whitespace-pre-line text-base leading-9 text-slate-700 sm:text-lg">{content}</div>
           {blocks.map((block, i) => <section key={i} className="mt-8 space-y-4">{(isArabic ? block.textAr : block.textEn || block.textAr) && <p className="whitespace-pre-line text-base leading-9 text-slate-700 sm:text-lg">{isArabic ? block.textAr : block.textEn || block.textAr}</p>}{block.imageUrl && <img src={block.imageUrl} alt="" loading="lazy" className="max-h-[560px] w-full rounded-2xl object-cover"/>}</section>)}
         </div>

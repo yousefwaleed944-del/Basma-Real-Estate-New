@@ -58,7 +58,7 @@ export default function ProjectShareActions({
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg border border-[#101C32]/15 px-3 py-2 text-xs font-bold text-[#101C32] transition hover:bg-[#C6A66B]/20"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#071D49]/15 px-3 py-2 text-xs font-bold text-[#071D49] transition hover:bg-[#A6A9AE]/20"
         >
           <Icon size={15} aria-hidden="true" />
           {label}
@@ -68,7 +68,7 @@ export default function ProjectShareActions({
       <button
         type="button"
         onClick={copyDetails}
-        className="inline-flex items-center gap-2 rounded-lg border border-[#101C32]/15 px-3 py-2 text-xs font-bold text-[#101C32] transition hover:bg-[#C6A66B]/20"
+        className="inline-flex items-center gap-2 rounded-lg border border-[#071D49]/15 px-3 py-2 text-xs font-bold text-[#071D49] transition hover:bg-[#A6A9AE]/20"
       >
         <Copy size={15} aria-hidden="true" />
         {copied ? t("تم النسخ", "Copied") : t("نسخ التفاصيل", "Copy details")}

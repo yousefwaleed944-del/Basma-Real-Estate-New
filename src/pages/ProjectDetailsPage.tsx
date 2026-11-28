@@ -123,43 +123,43 @@ export default function ProjectDetailsPage() {
   const whatsappUrl = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(contactMessage)}`;
 
   return (
-    <div dir={direction} className="min-h-screen bg-[#F7F7FB] text-[#171441]">
+    <div dir={direction} className="min-h-screen bg-[#F7F8FA] text-[#071D49]">
       <Navbar />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         <div className="mb-6">
-          <Link to="/projects" className="inline-flex rounded-xl border border-[#DCD9F0] bg-white px-4 py-2.5 text-sm font-bold text-[#29245F] hover:bg-[#F0EFFB]">
+          <Link to="/projects" className="inline-flex rounded-xl border border-[#DCE4ED] bg-white px-4 py-2.5 text-sm font-bold text-[#071D49] hover:bg-[#EEF2F6]">
             ← العودة إلى المشروعات
           </Link>
         </div>
 
         {loading ? (
-          <div className="rounded-3xl border border-[#E7E5F0] bg-white p-14 text-center">
-            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#E7E5F0] border-t-[#29245F]" />
+          <div className="rounded-3xl border border-[#E5EAF0] bg-white p-14 text-center">
+            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#E5EAF0] border-t-[#071D49]" />
             <p className="mt-4 font-bold">جارٍ تحميل تفاصيل المشروع...</p>
           </div>
         ) : error || !project ? (
-          <div className="rounded-3xl border border-[#E7E5F0] bg-white p-12 text-center">
+          <div className="rounded-3xl border border-[#E5EAF0] bg-white p-12 text-center">
             <h1 className="text-2xl font-black">تعذر عرض المشروع</h1>
             <p className="mt-3 text-slate-600">{error || "المشروع غير موجود."}</p>
-            <Link to="/projects" className="mt-6 inline-flex rounded-xl bg-[#29245F] px-6 py-3 font-bold text-white">عرض المشروعات</Link>
+            <Link to="/projects" className="mt-6 inline-flex rounded-xl bg-[#071D49] px-6 py-3 font-bold text-white">عرض المشروعات</Link>
           </div>
         ) : (
           <>
-            <section className="overflow-hidden rounded-3xl border border-[#E7E5F0] bg-white shadow-sm">
+            <section className="overflow-hidden rounded-3xl border border-[#E5EAF0] bg-white shadow-sm">
               {images.length > 0 ? (
                 <img src={images[0]} alt={project.name} className="h-72 w-full object-cover sm:h-[460px]" />
               ) : (
-                <div className="flex h-64 items-center justify-center bg-gradient-to-br from-[#29245F] to-[#171441] text-3xl font-black text-white">{project.name}</div>
+                <div className="flex h-64 items-center justify-center bg-gradient-to-br from-[#071D49] to-[#071D49] text-3xl font-black text-white">{project.name}</div>
               )}
               <div className="grid gap-6 p-6 sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
                 <div>
-                  <p className="text-xs font-black tracking-[.2em] text-[#7772B5]">BASMA MOSTAQBAL · PROJECT DETAILS</p>
+                  <p className="text-xs font-black tracking-[.2em] text-[#52657E]">BASMA MOSTAQBAL · PROJECT DETAILS</p>
                   <h1 className="mt-3 text-3xl font-black sm:text-5xl">{project.name}</h1>
                   {(project.city || project.area) && <p className="mt-3 text-slate-500">{[project.city, project.area].filter(Boolean).join("، ")}</p>}
-                  {project.developer?.name && <p className="mt-2 text-sm font-semibold text-[#7772B5]">المطور: {project.developer.name}</p>}
+                  {project.developer?.name && <p className="mt-2 text-sm font-semibold text-[#52657E]">المطور: {project.developer.name}</p>}
                   {(project.summary || project.description) && <p className="mt-5 max-w-3xl whitespace-pre-line leading-8 text-slate-600">{project.summary || project.description}</p>}
                 </div>
-                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#29245F] px-6 py-3 font-extrabold text-white hover:bg-[#171441]">
+                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#071D49] px-6 py-3 font-extrabold text-white hover:bg-[#071D49]">
                   اطلب تفاصيل المشروع عبر WhatsApp
                 </a>
               </div>
@@ -171,14 +171,14 @@ export default function ProjectDetailsPage() {
               </section>
             )}
 
-            <section className="mt-8 rounded-3xl border border-[#E7E5F0] bg-white p-6 shadow-sm sm:p-8">
+            <section className="mt-8 rounded-3xl border border-[#E5EAF0] bg-white p-6 shadow-sm sm:p-8">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold tracking-widest text-[#7772B5]">UNIT TYPES</p>
+                  <p className="text-xs font-bold tracking-widest text-[#52657E]">UNIT TYPES</p>
                   <h2 className="mt-2 text-2xl font-black sm:text-3xl">أنواع الوحدات بالمشروع</h2>
                   <p className="mt-2 text-sm text-slate-500">المساحات والتصنيفات المسجلة للمشروع.</p>
                 </div>
-                <span className="rounded-full bg-[#F0EFFB] px-4 py-2 text-sm font-bold text-[#29245F]">{unitTypes.length} أنواع</span>
+                <span className="rounded-full bg-[#EEF2F6] px-4 py-2 text-sm font-bold text-[#071D49]">{unitTypes.length} أنواع</span>
               </div>
 
               {unitTypes.length ? (
@@ -193,45 +193,45 @@ export default function ProjectDetailsPage() {
                         : `${number(areaMin)} – ${number(areaMax)} م²`
                       : areaMin != null ? `يبدأ من ${number(areaMin)} م²` : areaMax != null ? `حتى ${number(areaMax)} م²` : "المساحة عند التواصل";
                     return (
-                      <button key={`${item.type}-${item.bedrooms}-${index}`} type="button" onClick={() => setSelectedType(item)} className={`rounded-2xl border p-5 text-start transition hover:-translate-y-0.5 hover:shadow-md ${selected ? "border-[#29245F] bg-[#F0EFFB] ring-2 ring-[#29245F]/10" : "border-[#E7E5F0] bg-white"}`}>
+                      <button key={`${item.type}-${item.bedrooms}-${index}`} type="button" onClick={() => setSelectedType(item)} className={`rounded-2xl border p-5 text-start transition hover:-translate-y-0.5 hover:shadow-md ${selected ? "border-[#071D49] bg-[#EEF2F6] ring-2 ring-[#071D49]/10" : "border-[#E5EAF0] bg-white"}`}>
                         <div className="flex items-start justify-between gap-3">
                           <h3 className="text-lg font-black">{unitTypeName(item.type)}</h3>
-                          <span className="rounded-full bg-[#F0EFFB] px-3 py-1 text-xs font-bold text-[#29245F]">{areaText}</span>
+                          <span className="rounded-full bg-[#EEF2F6] px-3 py-1 text-xs font-bold text-[#071D49]">{areaText}</span>
                         </div>
                         {item.bedrooms != null && <p className="mt-3 text-sm text-slate-600">{number(item.bedrooms)} غرف نوم</p>}
-                        <p className="mt-4 text-xs font-bold text-[#7772B5]">{selected ? "تم اختيار النوع" : "اضغط لاختيار هذا النوع"}</p>
+                        <p className="mt-4 text-xs font-bold text-[#52657E]">{selected ? "تم اختيار النوع" : "اضغط لاختيار هذا النوع"}</p>
                       </button>
                     );
                   })}
                 </div>
               ) : (
-                <div className="mt-6 rounded-2xl border border-dashed border-[#DCD9F0] bg-[#F7F7FB] p-8 text-center text-slate-500">
+                <div className="mt-6 rounded-2xl border border-dashed border-[#DCE4ED] bg-[#F7F8FA] p-8 text-center text-slate-500">
                   لم تتم إضافة أنواع وحدات لهذا المشروع بعد.
                 </div>
               )}
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F7F7FB] p-5">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F7F8FA] p-5">
                 <div>
                   <p className="font-extrabold">مهتم بالمشروع؟</p>
                   <p className="mt-1 text-sm text-slate-500">{selectedType ? `طلب تفاصيل عن ${unitTypeName(selectedType.type)}` : "اختر نوع وحدة لإرسال استفسارك عنه، أو اطلب تفاصيل المشروع بالكامل."}</p>
                 </div>
-                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#29245F] px-5 py-3 text-sm font-bold text-white">اطلب التفاصيل</a>
+                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#071D49] px-5 py-3 text-sm font-bold text-white">اطلب التفاصيل</a>
               </div>
             </section>
 
             {project.paymentPlan && (
-              <section className="mt-6 rounded-3xl border border-[#E7E5F0] bg-white p-6 shadow-sm sm:p-8">
+              <section className="mt-6 rounded-3xl border border-[#E5EAF0] bg-white p-6 shadow-sm sm:p-8">
                 <h2 className="text-2xl font-black">خطة السداد</h2>
                 <p className="mt-4 whitespace-pre-line leading-8 text-slate-600">{project.paymentPlan}</p>
               </section>
             )}
 
             <section className="mt-6 grid gap-4 sm:grid-cols-2">
-              {project.startingPrice != null && <div className="rounded-2xl border border-[#E7E5F0] bg-white p-5"><p className="text-sm text-slate-500">السعر يبدأ من</p><p className="mt-2 text-2xl font-black">{number(project.startingPrice)} {project.currency || "EGP"}</p></div>}
-              {project.deliveryDate && <div className="rounded-2xl border border-[#E7E5F0] bg-white p-5"><p className="text-sm text-slate-500">موعد التسليم المسجل</p><p className="mt-2 text-xl font-black">{new Date(project.deliveryDate).toLocaleDateString("ar-EG")}</p></div>}
+              {project.startingPrice != null && <div className="rounded-2xl border border-[#E5EAF0] bg-white p-5"><p className="text-sm text-slate-500">السعر يبدأ من</p><p className="mt-2 text-2xl font-black">{number(project.startingPrice)} {project.currency || "EGP"}</p></div>}
+              {project.deliveryDate && <div className="rounded-2xl border border-[#E5EAF0] bg-white p-5"><p className="text-sm text-slate-500">موعد التسليم المسجل</p><p className="mt-2 text-xl font-black">{new Date(project.deliveryDate).toLocaleDateString("ar-EG")}</p></div>}
             </section>
-            <div className="mt-7 rounded-2xl bg-[#29245F] p-6 text-white sm:flex sm:items-center sm:justify-between">
+            <div className="mt-7 rounded-2xl bg-[#071D49] p-6 text-white sm:flex sm:items-center sm:justify-between">
               <div><h2 className="text-xl font-black">تواصل مع فريق بصمة مستقبل</h2><p className="mt-2 text-sm text-white/75">{PHONE_DISPLAY}</p></div>
-              <a href={`tel:${PHONE_TEL}`} className="mt-4 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-[#29245F] sm:mt-0">اتصل بنا</a>
+              <a href={`tel:${PHONE_TEL}`} className="mt-4 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-[#071D49] sm:mt-0">اتصل بنا</a>
             </div>
           </>
         )}

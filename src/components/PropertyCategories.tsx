@@ -17,21 +17,21 @@ export default function PropertyCategories() {
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-8 flex items-end justify-between gap-5">
           <div>
-            <p className="text-[10px] font-semibold tracking-[0.28em] text-[#101C32]">{t("اكتشف حسب الفئة", "EXPLORE BY CATEGORY")}</p>
-            <h2 className="mt-3 text-3xl font-medium tracking-tight text-[#101C32] sm:text-4xl">{t("مساحات تناسب أسلوبك", "Find your kind of space")}</h2>
+            <p className="text-[10px] font-semibold tracking-[0.28em] text-[#071D49]">{t("اكتشف حسب الفئة", "EXPLORE BY CATEGORY")}</p>
+            <h2 className="mt-3 text-3xl font-medium tracking-tight text-[#071D49] sm:text-4xl">{t("مساحات تناسب أسلوبك", "Find your kind of space")}</h2>
           </div>
-          <Link to="/properties" className="hidden border-b border-[#101C32] pb-2 text-xs font-semibold sm:block">{t("كل العقارات", "All properties")} ↗</Link>
+          <Link to="/properties" className="hidden border-b border-[#071D49] pb-2 text-xs font-semibold sm:block">{t("كل العقارات", "All properties")} ↗</Link>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {categories.map((category, index) => (
-            <Link key={category.en} to={`/properties?type=${encodeURIComponent(category.en.toLowerCase())}`} className="group relative isolate min-h-[220px] overflow-hidden bg-[#101C32] sm:min-h-[250px]">
+            <Link key={category.en} to={`/properties?type=${encodeURIComponent(category.en.toLowerCase())}`} className="group relative isolate min-h-[220px] overflow-hidden bg-[#071D49] sm:min-h-[250px]">
               <img src={category.image} alt={t(category.ar, category.en)} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#101C32]/90 via-[#101C32]/20 to-transparent" />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071D49]/90 via-[#071D49]/20 to-transparent" />
               <span className="absolute left-3 top-3 text-[9px] tracking-[0.18em] text-white/65">0{index + 1}</span>
               <div className="absolute inset-x-0 bottom-0 p-4">
                 <h3 className="text-sm font-medium text-white sm:text-base">{t(category.ar, category.en)}</h3>
                 <div className="mt-3 flex items-center justify-between border-t border-white/25 pt-3 text-[10px] text-white/70">
-                  <span>{t("استكشف", "Explore")}</span><span className="text-[#C6A66B]">↗</span>
+                  <span>{t("استكشف", "Explore")}</span><span className="text-[#A6A9AE]">↗</span>
                 </div>
               </div>
             </Link>

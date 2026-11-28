@@ -55,10 +55,10 @@ export default function ErpLoginPage() {
   return (
     <main
       dir="rtl"
-      className="flex min-h-screen items-center justify-center bg-[#F7F7FB] px-4 py-10"
+      className="flex min-h-screen items-center justify-center bg-[#F7F8FA] px-4 py-10"
     >
-      <section className="w-full max-w-md rounded-3xl border border-[#E7E6F3] bg-white p-7 shadow-xl shadow-[#171441]/10 sm:p-10">
-        <Link to="/" className="mb-8 inline-flex items-center gap-3 text-[#171441]">
+      <section className="w-full max-w-md rounded-3xl border border-[#E5EAF0] bg-white p-7 shadow-xl shadow-[#071D49]/10 sm:p-10">
+        <Link to="/" className="mb-8 inline-flex items-center gap-3 text-[#071D49]">
           <img
             src="/basma-mostaqbal-logo.png"
             alt="بصمة المستقبل"
@@ -73,12 +73,12 @@ export default function ErpLoginPage() {
           </span>
         </Link>
 
-        <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EFEEFF] text-[#29245F]">
+        <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF2F6] text-[#071D49]">
           <LockKeyhole size={27} />
         </div>
 
-        <p className="text-sm font-bold tracking-wider text-[#625DB0]">BASMA FUTURE</p>
-        <h1 className="mt-2 text-2xl font-bold text-[#171441]">تسجيل دخول ERP</h1>
+        <p className="text-sm font-bold tracking-wider text-[#1765A8]">BASMA FUTURE</p>
+        <h1 className="mt-2 text-2xl font-bold text-[#071D49]">تسجيل دخول ERP</h1>
         <p className="mt-2 text-sm leading-6 text-gray-500">
           سجّل الدخول للوصول إلى الأنظمة الداخلية حسب صلاحيات حسابك.
         </p>
@@ -88,7 +88,7 @@ export default function ErpLoginPage() {
             <label htmlFor="erp-username" className="mb-2 block text-sm font-semibold text-gray-700">
               اسم المستخدم
             </label>
-            <div className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 focus-within:border-[#625DB0]">
+            <div className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 focus-within:border-[#1765A8]">
               <Building2 size={19} className="shrink-0 text-gray-400" />
               <input
                 id="erp-username"
@@ -106,7 +106,7 @@ export default function ErpLoginPage() {
             <label htmlFor="erp-password" className="mb-2 block text-sm font-semibold text-gray-700">
               كلمة المرور
             </label>
-            <div className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 focus-within:border-[#625DB0]">
+            <div className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 focus-within:border-[#1765A8]">
               <LockKeyhole size={18} className="shrink-0 text-gray-400" />
               <input
                 id="erp-password"
@@ -122,7 +122,7 @@ export default function ErpLoginPage() {
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
                 aria-label={showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
-                className="text-gray-400 hover:text-[#29245F]"
+                className="text-gray-400 hover:text-[#071D49]"
               >
                 {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
               </button>
@@ -138,7 +138,7 @@ export default function ErpLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="min-h-12 w-full rounded-xl bg-[#29245F] px-5 font-semibold text-white transition hover:bg-[#171441] disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-12 w-full rounded-xl bg-[#071D49] px-5 font-semibold text-white transition hover:bg-[#071D49] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "جارٍ التحقق..." : "دخول النظام"}
           </button>

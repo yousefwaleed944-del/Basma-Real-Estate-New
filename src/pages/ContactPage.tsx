@@ -168,18 +168,18 @@ export default function ContactPage() {
   return (
     <div
       dir={direction}
-      className="min-h-screen bg-[#FFFFFF] text-[#101C32]"
+      className="min-h-screen bg-[#FFFFFF] text-[#071D49]"
     >
       <Navbar />
 
       <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-[#101C32] px-5 pb-16 pt-36 text-white sm:px-8 md:pb-24 md:pt-44 lg:px-12">
+        <section className="relative overflow-hidden bg-[#071D49] px-5 pb-16 pt-36 text-white sm:px-8 md:pb-24 md:pt-44 lg:px-12">
           <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full border border-white/10" />
           <div className="absolute -right-12 -top-16 h-56 w-56 rounded-full border border-white/10" />
 
           <div className="relative mx-auto max-w-[1440px]">
-            <p className="text-[10px] font-semibold tracking-[0.3em] text-[#C6A66B]">
+            <p className="text-[10px] font-semibold tracking-[0.3em] text-[#A6A9AE]">
               {t("نحن هنا لمساعدتك", "HERE WHEN YOU NEED US")}
             </p>
 
@@ -200,14 +200,14 @@ export default function ContactPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#contact-form"
-                className="inline-flex min-h-12 items-center justify-center bg-[#C6A66B] px-6 text-sm font-semibold text-[#101C32] transition hover:bg-[#E8D09E]"
+                className="inline-flex min-h-12 items-center justify-center bg-[#A6A9AE] px-6 text-sm font-semibold text-[#071D49] transition hover:bg-[#E8D09E]"
               >
                 {t("اطلب تواصلًا", "Request a call")}
               </a>
 
               <Link
                 to="/properties"
-                className="inline-flex min-h-12 items-center justify-center border border-white/35 px-6 text-sm text-white transition hover:border-[#C6A66B] hover:text-[#C6A66B]"
+                className="inline-flex min-h-12 items-center justify-center border border-white/35 px-6 text-sm text-white transition hover:border-[#A6A9AE] hover:text-[#A6A9AE]"
               >
                 {t("تصفح العقارات", "Browse properties")}
               </Link>
@@ -223,9 +223,9 @@ export default function ContactPage() {
               href={item.href}
               target={item.external ? "_blank" : undefined}
               rel={item.external ? "noopener noreferrer" : undefined}
-              className="group flex gap-4 border border-[#E7E1D6] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#C6A15B] hover:shadow-lg hover:shadow-[#101C32]/5"
+              className="group flex gap-4 border border-[#E1E5EA] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#C6A15B] hover:shadow-lg hover:shadow-[#071D49]/5"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#E8D7B1] text-xl text-[#101C32]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#E8D7B1] text-xl text-[#071D49]">
                 {item.icon}
               </span>
 
@@ -238,7 +238,7 @@ export default function ContactPage() {
                   {t(item.detailAr, item.detailEn)}
                 </span>
 
-                <span className="mt-3 block text-xs font-semibold text-[#8D6C36]">
+                <span className="mt-3 block text-xs font-semibold text-[#52657E]">
                   {t(item.actionAr, item.actionEn)} ↗
                 </span>
               </span>
@@ -253,7 +253,7 @@ export default function ContactPage() {
         >
           <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-[10px] font-bold tracking-[0.25em] text-[#8D6C36]">
+              <p className="text-[10px] font-bold tracking-[0.25em] text-[#52657E]">
                 {t("موقعنا", "OUR LOCATION")}
               </p>
 
@@ -276,13 +276,13 @@ export default function ContactPage() {
               href={DIRECTIONS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 bg-[#101C32] px-6 text-sm font-semibold text-white transition hover:bg-[#1C304C]"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 bg-[#071D49] px-6 text-sm font-semibold text-white transition hover:bg-[#123A68]"
             >
               {t("افتح الاتجاهات", "Get directions")} ↗
             </a>
           </div>
 
-          <div className="overflow-hidden border border-[#E7E1D6] bg-white shadow-sm">
+          <div className="overflow-hidden border border-[#E1E5EA] bg-white shadow-sm">
             <iframe
               title={t(
                 "موقع شركة بصمة مستقبل على الخريطة",
@@ -297,9 +297,9 @@ export default function ContactPage() {
               referrerPolicy="no-referrer-when-downgrade"
             />
 
-            <div className="flex flex-col gap-3 border-t border-[#E7E1D6] bg-[#FCFBF8] p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-t border-[#E1E5EA] bg-[#F7F8FA] p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-sm font-semibold text-[#101C32]">
+                <p className="text-sm font-semibold text-[#071D49]">
                   {t(
                     "مقر بصمة مستقبل",
                     "Basma Mostaqbal Office"
@@ -315,7 +315,7 @@ export default function ContactPage() {
                 href={DIRECTIONS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-[#8D6C36] hover:underline"
+                className="text-sm font-semibold text-[#52657E] hover:underline"
               >
                 {t("عرض على Google Maps", "View on Google Maps")} ↗
               </a>
@@ -326,7 +326,7 @@ export default function ContactPage() {
         {/* Contact Form Section */}
         <section className="mx-auto grid max-w-[1440px] gap-10 px-5 pb-16 sm:px-8 md:pb-24 lg:grid-cols-[0.75fr_1.25fr] lg:px-12">
           <aside className="pt-2">
-            <p className="text-[10px] font-bold tracking-[0.25em] text-[#101C32]">
+            <p className="text-[10px] font-bold tracking-[0.25em] text-[#071D49]">
               {t("تواصل واضح من البداية", "A CLEAR START")}
             </p>
 
@@ -346,7 +346,7 @@ export default function ContactPage() {
 
             <div className="mt-8 space-y-4 border-t border-[#E4DED2] pt-6">
               <div className="flex gap-3">
-                <span className="text-[#101C32]">01</span>
+                <span className="text-[#071D49]">01</span>
                 <p className="text-sm leading-7 text-slate-600">
                   {t(
                     "املأ البيانات الأساسية في أقل من دقيقة.",
@@ -356,7 +356,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex gap-3">
-                <span className="text-[#101C32]">02</span>
+                <span className="text-[#071D49]">02</span>
                 <p className="text-sm leading-7 text-slate-600">
                   {t(
                     "حدد طريقة التواصل المناسبة لك.",
@@ -366,7 +366,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex gap-3">
-                <span className="text-[#101C32]">03</span>
+                <span className="text-[#071D49]">03</span>
                 <p className="text-sm leading-7 text-slate-600">
                   {t(
                     "ناقش الخيارات والمعاينة مع الفريق.",
@@ -376,7 +376,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="mt-8 border border-[#E7E1D6] bg-[#F1EEE7] p-5">
+            <div className="mt-8 border border-[#E1E5EA] bg-[#F1EEE7] p-5">
               <p className="text-sm font-semibold">
                 {t(
                   "بتدور على عقار بمواصفات محددة؟",
@@ -393,7 +393,7 @@ export default function ContactPage() {
 
               <Link
                 to="/request-property"
-                className="mt-4 inline-flex text-sm font-semibold text-[#8D6C36] hover:underline"
+                className="mt-4 inline-flex text-sm font-semibold text-[#52657E] hover:underline"
               >
                 {t("حدد مواصفات عقارك", "Tell us your requirements")} ↗
               </Link>
@@ -404,11 +404,11 @@ export default function ContactPage() {
           <form
             id="contact-form"
             onSubmit={handleSubmit}
-            className="border border-[#E7E1D6] bg-white p-5 sm:p-8 md:p-10"
+            className="border border-[#E1E5EA] bg-white p-5 sm:p-8 md:p-10"
           >
             <div className="mb-7 flex items-start justify-between gap-4">
               <div>
-                <p className="text-[10px] font-bold tracking-[0.25em] text-[#101C32]">
+                <p className="text-[10px] font-bold tracking-[0.25em] text-[#071D49]">
                   {t("نموذج التواصل", "CONTACT FORM")}
                 </p>
 
@@ -417,7 +417,7 @@ export default function ContactPage() {
                 </h2>
               </div>
 
-              <span className="border border-[#E7E1D6] px-3 py-2 text-[11px] text-slate-500">
+              <span className="border border-[#E1E5EA] px-3 py-2 text-[11px] text-slate-500">
                 {t("خطوة بسيطة", "A simple first step")}
               </span>
             </div>
@@ -429,7 +429,7 @@ export default function ContactPage() {
                   required
                   name="name"
                   autoComplete="name"
-                  className="mt-2 min-h-12 w-full border border-[#DCD6CA] bg-[#FCFBF8] px-3 text-sm text-[#101C32] outline-none transition placeholder:text-slate-400 focus:border-[#101C32] focus:ring-2 focus:ring-[#101C32]/20"
+                  className="mt-2 min-h-12 w-full border border-[#DCE1E7] bg-[#F7F8FA] px-3 text-sm text-[#071D49] outline-none transition placeholder:text-slate-400 focus:border-[#071D49] focus:ring-2 focus:ring-[#071D49]/20"
                   placeholder={t("اكتب اسمك", "Your full name")}
                 />
               </label>
@@ -443,7 +443,7 @@ export default function ContactPage() {
                   autoComplete="tel"
                   inputMode="tel"
                   pattern="[0-9+()\-\s]{8,20}"
-                  className="mt-2 min-h-12 w-full border border-[#DCD6CA] bg-[#FCFBF8] px-3 text-sm text-[#101C32] outline-none transition placeholder:text-slate-400 focus:border-[#101C32] focus:ring-2 focus:ring-[#101C32]/20"
+                  className="mt-2 min-h-12 w-full border border-[#DCE1E7] bg-[#F7F8FA] px-3 text-sm text-[#071D49] outline-none transition placeholder:text-slate-400 focus:border-[#071D49] focus:ring-2 focus:ring-[#071D49]/20"
                   placeholder="+20 1X XXXX XXXX"
                 />
               </label>
@@ -454,7 +454,7 @@ export default function ContactPage() {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  className="mt-2 min-h-12 w-full border border-[#DCD6CA] bg-[#FCFBF8] px-3 text-sm text-[#101C32] outline-none transition placeholder:text-slate-400 focus:border-[#101C32] focus:ring-2 focus:ring-[#101C32]/20"
+                  className="mt-2 min-h-12 w-full border border-[#DCE1E7] bg-[#F7F8FA] px-3 text-sm text-[#071D49] outline-none transition placeholder:text-slate-400 focus:border-[#071D49] focus:ring-2 focus:ring-[#071D49]/20"
                   placeholder="name@example.com"
                 />
               </label>
@@ -465,7 +465,7 @@ export default function ContactPage() {
                   name="topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="mt-2 min-h-12 w-full border border-[#DCD6CA] bg-[#FCFBF8] px-3 text-sm text-[#101C32] outline-none focus:border-[#101C32] focus:ring-2 focus:ring-[#101C32]/20"
+                  className="mt-2 min-h-12 w-full border border-[#DCE1E7] bg-[#F7F8FA] px-3 text-sm text-[#071D49] outline-none focus:border-[#071D49] focus:ring-2 focus:ring-[#071D49]/20"
                 >
                   <option value="buy">
                     {t("شراء عقار", "Buying a property")}
@@ -493,7 +493,7 @@ export default function ContactPage() {
                 <textarea
                   name="message"
                   rows={4}
-                  className="mt-2 w-full resize-y border border-[#DCD6CA] bg-[#FCFBF8] px-3 py-3 text-sm text-[#101C32] outline-none transition placeholder:text-slate-400 focus:border-[#101C32] focus:ring-2 focus:ring-[#101C32]/20"
+                  className="mt-2 w-full resize-y border border-[#DCE1E7] bg-[#F7F8FA] px-3 py-3 text-sm text-[#071D49] outline-none transition placeholder:text-slate-400 focus:border-[#071D49] focus:ring-2 focus:ring-[#071D49]/20"
                   placeholder={t(
                     "اكتب المنطقة أو الميزانية أو أي تفاصيل تساعدنا...",
                     "Share your preferred area, budget or any helpful details..."
@@ -512,7 +512,7 @@ export default function ContactPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-6 flex min-h-12 w-full items-center justify-center bg-[#101C32] px-6 text-sm font-semibold text-white transition hover:bg-[#1C304C] disabled:cursor-wait disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A66B]"
+              className="mt-6 flex min-h-12 w-full items-center justify-center bg-[#071D49] px-6 text-sm font-semibold text-white transition hover:bg-[#123A68] disabled:cursor-wait disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6A9AE]"
             >
               {submitting
                 ? t("جارٍ إرسال الطلب...", "Submitting...")

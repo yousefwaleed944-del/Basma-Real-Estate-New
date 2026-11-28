@@ -60,18 +60,18 @@ export default function ErpChangePasswordPage() {
   }
 
   return (
-    <main dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F7F7FB] px-4 py-10">
-      <section className="w-full max-w-lg rounded-3xl border border-[#E7E6F3] bg-white p-7 shadow-xl shadow-[#171441]/10 sm:p-10">
-        <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EFEEFF] text-[#29245F]">
+    <main dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F7F8FA] px-4 py-10">
+      <section className="w-full max-w-lg rounded-3xl border border-[#E5EAF0] bg-white p-7 shadow-xl shadow-[#071D49]/10 sm:p-10">
+        <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF2F6] text-[#071D49]">
           <KeyRound size={27} />
         </div>
-        <p className="text-sm font-bold tracking-wider text-[#625DB0]">إجراء أمني مطلوب</p>
-        <h1 className="mt-2 text-2xl font-bold text-[#171441]">تعيين كلمة مرور جديدة</h1>
+        <p className="text-sm font-bold tracking-wider text-[#1765A8]">إجراء أمني مطلوب</p>
+        <h1 className="mt-2 text-2xl font-bold text-[#071D49]">تعيين كلمة مرور جديدة</h1>
         <p className="mt-3 text-sm leading-7 text-gray-500">
           دي خطوة أول مرة فقط للحساب. اختار كلمة مرور خاصة بيك، وبعد نجاح التغيير هتنتقل للوحة ERP.
         </p>
 
-        <div className="mt-5 rounded-xl border border-[#E2E0FF] bg-[#F7F7FF] p-4 text-sm leading-7 text-[#29245F]">
+        <div className="mt-5 rounded-xl border border-[#E2E0FF] bg-[#F7F7FF] p-4 text-sm leading-7 text-[#071D49]">
           لازم تكون 14 حرفًا على الأقل، وتحتوي على حرف صغير وحرف كبير ورقم، ومن غير مسافات.
         </div>
 
@@ -83,7 +83,7 @@ export default function ErpChangePasswordPage() {
           {error && <div role="alert" className="rounded-xl border border-red-100 bg-red-50 p-3 text-sm leading-6 text-red-700">{error}</div>}
           {success && <div role="status" className="rounded-xl border border-green-100 bg-green-50 p-3 text-sm leading-6 text-green-700">{success}</div>}
 
-          <button type="submit" disabled={loading} className="min-h-12 w-full rounded-xl bg-[#29245F] px-5 font-semibold text-white transition hover:bg-[#171441] disabled:cursor-not-allowed disabled:opacity-60">
+          <button type="submit" disabled={loading} className="min-h-12 w-full rounded-xl bg-[#071D49] px-5 font-semibold text-white transition hover:bg-[#071D49] disabled:cursor-not-allowed disabled:opacity-60">
             {loading ? "جارٍ حفظ كلمة المرور..." : "حفظ كلمة المرور والمتابعة"}
           </button>
         </form>
@@ -104,7 +104,7 @@ function PasswordField({ id, label, value, onChange, autoComplete }: PasswordFie
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-sm font-semibold text-gray-700">{label}</label>
-      <div className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 focus-within:border-[#625DB0]">
+      <div className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 focus-within:border-[#1765A8]">
         <LockKeyhole size={18} className="shrink-0 text-gray-400" />
         <input
           id={id}

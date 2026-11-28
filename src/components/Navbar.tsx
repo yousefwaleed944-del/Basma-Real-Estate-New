@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { useI18n } from "../i18n/I18nContext";
+import brandLogo from "../assets/future-imprint-logo-transparent.png";
 
 type SubItem = { ar: string; en: string; query: string };
 
@@ -104,10 +105,10 @@ export default function Navbar() {
   ];
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `relative whitespace-nowrap py-3 text-sm font-semibold transition-colors after:absolute after:bottom-0 after:start-0 after:h-0.5 after:bg-[#29245F] after:transition-all after:duration-300 ${
+    `relative whitespace-nowrap py-3 text-sm font-semibold transition-colors after:absolute after:bottom-0 after:start-0 after:h-0.5 after:bg-[#1765A8] after:transition-all after:duration-200 ${
       isActive
-        ? "text-[#29245F] after:w-full"
-        : "text-[#45416F] after:w-0 hover:text-[#171441] hover:after:w-full"
+        ? "text-[#071D49] after:w-full"
+        : "text-[#344B70] after:w-0 hover:text-[#071D49] hover:after:w-full"
     }`;
 
   const closeMenu = () => {
@@ -126,10 +127,10 @@ export default function Navbar() {
   return (
     <header
       dir={direction}
-      className="sticky top-0 z-50 w-full border-b border-[#E4E1F2] bg-white shadow-[0_8px_30px_rgba(23,20,65,0.07)]"
+      className="sticky top-0 z-50 w-full border-b border-[#E5EAF0]/90 bg-white/95 shadow-[0_6px_28px_rgba(7,29,73,0.06)] backdrop-blur-xl"
     >
       <nav
-        className="mx-auto flex min-h-[82px] max-w-[1600px] items-center justify-between gap-4 px-5 py-3 lg:px-10"
+        className="mx-auto flex min-h-[68px] max-w-[1600px] items-center justify-between gap-3 px-4 py-1 sm:px-5 lg:px-10 xl:px-12"
         aria-label={isArabic ? "القائمة الرئيسية" : "Main navigation"}
       >
         <Link
@@ -139,9 +140,9 @@ export default function Navbar() {
           className="flex shrink-0 items-center"
         >
           <img
-            src="/basma-mostaqbal-logo.png"
+            src={brandLogo}
             alt={isArabic ? "بصمة مستقبل" : "Basma Mostaqbal"}
-            className="h-[62px] w-auto max-w-[175px] object-contain"
+            className="block h-auto w-[112px] max-w-[34vw] object-contain sm:w-[124px] xl:w-[136px] transition-transform duration-200 hover:scale-[1.01]"
           />
         </Link>
 
@@ -165,12 +166,12 @@ export default function Navbar() {
               />
             </Link>
 
-            <div className="invisible absolute top-full start-0 z-[70] w-[220px] translate-y-2 border border-[#E4E1F2] bg-white opacity-0 shadow-[0_18px_45px_rgba(23,20,65,0.16)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div className="invisible absolute top-full start-0 z-[70] mt-3 w-[230px] translate-y-1 rounded-xl border border-[#E5EAF0] bg-white p-2 opacity-0 shadow-[0_20px_55px_rgba(7,29,73,0.14)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               {projectMenu.map((item) => (
                 <Link
                   key={item.category}
                   to={projectUrl(item.category)}
-                  className="flex min-h-[54px] items-center justify-between border-b border-[#ECEAF4] px-5 text-sm font-semibold text-[#24204F] transition hover:bg-[#29245F] hover:text-white focus:bg-[#29245F] focus:text-white last:border-0"
+                  className="flex min-h-[48px] items-center justify-between rounded-lg px-4 text-sm font-semibold text-[#071D49] transition-colors duration-150 hover:bg-[#F1F5F9] hover:text-[#1765A8] focus:bg-[#F1F5F9] focus:text-[#1765A8]"
                 >
                   <span>{t(item.ar, item.en)}</span>
                   <SideArrow size={16} />
@@ -192,22 +193,22 @@ export default function Navbar() {
               />
             </Link>
 
-            <div className="invisible absolute top-full start-0 z-[70] w-[260px] translate-y-2 border border-[#E4E1F2] bg-white opacity-0 shadow-[0_18px_45px_rgba(23,20,65,0.16)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div className="invisible absolute top-full start-0 z-[70] mt-3 w-[270px] translate-y-1 rounded-xl border border-[#E5EAF0] bg-white p-2 opacity-0 shadow-[0_20px_55px_rgba(7,29,73,0.14)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               {propertyMenu.map((item) => (
                 <div
                   key={item.type}
-                  className="group/sub relative border-b border-[#ECEAF4] last:border-0"
+                  className="group/sub relative border-b border-[#E5EAF0] last:border-0"
                 >
                   <Link
                     to={propertyUrl(item.type, "")}
-                    className="flex min-h-[54px] items-center justify-between px-5 text-sm font-semibold text-[#24204F] transition hover:bg-[#29245F] hover:text-white focus:bg-[#29245F] focus:text-white"
+                    className="flex min-h-[48px] items-center justify-between rounded-lg px-4 text-sm font-semibold text-[#071D49] transition-colors duration-150 hover:bg-[#F1F5F9] hover:text-[#1765A8] focus:bg-[#F1F5F9] focus:text-[#1765A8]"
                   >
                     <span>{t(item.ar, item.en)}</span>
                     <SideArrow size={16} />
                   </Link>
 
                   <div
-                    className={`invisible absolute top-0 z-[71] w-[245px] border border-[#E4E1F2] bg-white opacity-0 shadow-[0_18px_45px_rgba(23,20,65,0.16)] transition-all duration-150 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100 ${
+                    className={`invisible absolute top-0 z-[71] w-[245px] border border-[#DCE4ED] bg-white opacity-0 shadow-[0_18px_45px_rgba(23,20,65,0.16)] transition-all duration-150 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100 ${
                       direction === "rtl" ? "right-full" : "left-full"
                     }`}
                   >
@@ -215,7 +216,7 @@ export default function Navbar() {
                       <Link
                         key={`${item.type}-${index}`}
                         to={propertyUrl(item.type, child.query)}
-                        className="flex min-h-[52px] items-center px-5 text-sm text-[#24204F] transition hover:bg-[#29245F] hover:text-white focus:bg-[#29245F] focus:text-white"
+                        className="flex min-h-[46px] items-center rounded-lg px-4 text-sm text-[#344B70] transition-colors duration-150 hover:bg-[#F1F5F9] hover:text-[#1765A8] focus:bg-[#F1F5F9] focus:text-[#1765A8]"
                       >
                         {t(child.ar, child.en)}
                       </Link>
@@ -238,7 +239,7 @@ export default function Navbar() {
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <Link
             to="/contact"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#29245F] px-5 text-sm font-bold text-white shadow-sm transition hover:bg-[#171441] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B86D9]"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#071D49] px-6 text-sm font-bold text-white shadow-[0_8px_20px_rgba(7,29,73,0.16)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#123A68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765A8]"
           >
             <span>{isArabic ? "احجز استشارة" : "Book a Consultation"}</span>
             <Arrow size={17} />
@@ -247,7 +248,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="min-h-12 min-w-[54px] rounded-lg border border-[#D8D4EA] bg-white px-3 text-sm font-bold text-[#29245F] transition hover:bg-[#F0EFF8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B86D9]"
+            className="min-h-12 min-w-[54px] rounded-full border border-[#D2D9E2] bg-white px-4 text-sm font-bold text-[#071D49] transition-colors hover:border-[#1765A8] hover:bg-[#F1F5F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1765A8]"
             aria-label={isArabic ? "Switch to English" : "التبديل للعربية"}
           >
             {isArabic ? "EN" : "عربي"}
@@ -259,7 +260,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="min-h-11 min-w-[50px] rounded-lg border border-[#D8D4EA] bg-white px-3 text-sm font-bold text-[#29245F] hover:bg-slate-100"
+            className="min-h-11 min-w-[50px] rounded-lg border border-[#D2D9E2] bg-white px-3 text-sm font-bold text-[#071D49] hover:bg-slate-100"
             aria-label={isArabic ? "Switch to English" : "التبديل للعربية"}
           >
             {isArabic ? "EN" : "عربي"}
@@ -268,7 +269,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#D8D4EA] bg-white text-[#29245F] hover:bg-slate-100"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D2D9E2] bg-white text-[#071D49] transition-colors hover:border-[#1765A8] hover:bg-[#F1F5F9]"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="basma-mobile-navigation"
@@ -290,13 +291,13 @@ export default function Navbar() {
               to="/"
               end
               onClick={closeMenu}
-              className="border-b border-[#ECEAF4] px-3 py-4 text-sm font-semibold text-[#24204F]"
+              className="border-b border-[#E5EAF0] px-3 py-4 text-sm font-semibold text-[#071D49]"
             >
               {t("الرئيسية", "Home")}
             </NavLink>
 
             {/* Mobile Projects */}
-            <div className="border-b border-[#ECEAF4]">
+            <div className="border-b border-[#E5EAF0]">
               <div className="flex items-center">
                 <Link
                   to="/projects"
@@ -311,7 +312,7 @@ export default function Navbar() {
                   onClick={() => setMobileProjectsOpen((v) => !v)}
                   aria-label={t("فتح تصنيفات المشروعات", "Expand project categories")}
                   aria-expanded={mobileProjectsOpen}
-                  className="p-4 text-[#29245F]"
+                  className="p-4 text-[#071D49]"
                 >
                   <ChevronDown
                     size={18}
@@ -327,7 +328,7 @@ export default function Navbar() {
                       key={item.category}
                       to={projectUrl(item.category)}
                       onClick={closeMenu}
-                      className="block border-t border-[#ECEAF4] bg-[#F7F7FB] px-9 py-3 text-sm font-medium text-[#45416F]"
+                      className="block border-t border-[#E5EAF0] bg-[#F7F8FA] px-9 py-3 text-sm font-medium text-[#344B70]"
                     >
                       {t(item.ar, item.en)}
                     </Link>
@@ -337,7 +338,7 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Properties */}
-            <div className="border-b border-[#ECEAF4]">
+            <div className="border-b border-[#E5EAF0]">
               <div className="flex items-center">
                 <Link
                   to="/properties"
@@ -352,7 +353,7 @@ export default function Navbar() {
                   aria-label={t("فتح أنواع العقارات", "Expand property types")}
                   aria-expanded={mobilePropertiesOpen}
                   onClick={() => setMobilePropertiesOpen((v) => !v)}
-                  className="p-4 text-[#29245F]"
+                  className="p-4 text-[#071D49]"
                 >
                   <ChevronDown
                     size={18}
@@ -364,7 +365,7 @@ export default function Navbar() {
               {mobilePropertiesOpen && (
                 <div className="pb-2">
                   {propertyMenu.map((item) => (
-                    <div key={item.type} className="border-t border-[#ECEAF4]">
+                    <div key={item.type} className="border-t border-[#E5EAF0]">
                       <div className="flex items-center">
                         <Link
                           to={propertyUrl(item.type, "")}
@@ -383,7 +384,7 @@ export default function Navbar() {
                               v === item.type ? "" : item.type
                             )
                           }
-                          className="p-3 text-[#29245F]"
+                          className="p-3 text-[#071D49]"
                         >
                           <ChevronDown
                             size={16}
@@ -416,7 +417,7 @@ export default function Navbar() {
                 key={item.path}
                 to={item.path}
                 onClick={closeMenu}
-                className="border-b border-[#ECEAF4] px-3 py-4 text-sm font-semibold text-[#24204F]"
+                className="border-b border-[#E5EAF0] px-3 py-4 text-sm font-semibold text-[#071D49]"
               >
                 {item.label}
               </NavLink>
@@ -425,7 +426,7 @@ export default function Navbar() {
             <Link
               to="/contact"
               onClick={closeMenu}
-              className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#29245F] px-5 text-sm font-bold text-white"
+              className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#071D49] px-5 text-sm font-bold text-white"
             >
               {t("احجز استشارة", "Book a Consultation")}
               <Arrow size={17} />

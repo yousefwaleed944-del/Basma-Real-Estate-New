@@ -672,6 +672,58 @@ app.post(
   }
 );
 
+// Dynamic XML sitemap: public, available units and published projects only.
+app.get('/sitemap.xml', async (_req, res, next) => {
+  try {
+    const [units, projects] = await Promise.all([
+      prisma.unit.findMany({
+        where: { available: true },
+        select: { id: true, updatedAt: true },
+        orderBy: { updatedAt: 'desc' },
+      }),
+      prisma.project.findMany({
+        where: { status: 'PUBLISHED' },
+        select: { slug: true, updatedAt: true },
+        orderBy: { updatedAt: 'desc' },
+      }),
+    ]);
+
+    const escapeXml = (value) => String(value).replace(/[<>&'"]/g, (char) => ({
+      '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;',
+    })[char]);
+
+    const entries = [
+      { loc: 'https://fic-g.com/', lastmod: new Date() },
+      { loc: 'https://fic-g.com/properties', lastmod: new Date() },
+      { loc: 'https://fic-g.com/projects', lastmod: new Date() },
+      ...units.map((unit) => ({
+        loc: `https://fic-g.com/properties/${encodeURIComponent(unit.id)}`,
+        lastmod: unit.updatedAt,
+      })),
+      ...projects.map((project) => ({
+        loc: `https://fic-g.com/projects/${encodeURIComponent(project.slug)}`,
+        lastmod: project.updatedAt,
+      })),
+    ];
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n` +
+      `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      entries.map(({ loc, lastmod }) =>
+        `  <url><loc>${escapeXml(loc)}</loc><lastmod>${new Date(lastmod).toISOString().slice(0, 10)}</lastmod></url>`
+      ).join('\n') +
+      `\n</urlset>`;
+
+    res.status(200);
+    res.set({
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=600',
+    });
+    return res.send(xml);
+  } catch (error) {
+    return next(error);
+  }
+});
+
 // Database-backed project and unit management. Public routes expose published projects only.
 app.use('/api', makeProjectsRouter({ prisma, requireAdmin: (req, res, next) => {
   if (!JWT_SECRET || !ADMIN_USERNAME || !ADMIN_PASSWORD_HASH) return res.status(503).json({ message: 'Admin backend is not configured.' });

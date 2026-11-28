@@ -215,17 +215,17 @@ export default function AdminImportPage() {
     XLSX.writeFile(wb, "basma-properties-template.xlsx");
   }
 
-  return <main dir="rtl" className="min-h-screen bg-[#FFFFFF] px-4 py-8 text-[#171441] sm:px-6">
+  return <main dir="rtl" className="min-h-screen bg-[#FFFFFF] px-4 py-8 text-[#071D49] sm:px-6">
     <div className="mx-auto max-w-5xl">
-      <Link to="/admin/units" className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#6C68A0]"><ArrowRight size={16}/> العودة لإدارة العقارات</Link>
+      <Link to="/admin/units" className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#52657E]"><ArrowRight size={16}/> العودة لإدارة العقارات</Link>
       <header className="mb-7">
-        <p className="text-sm font-semibold text-[#6C68A0]">BASMA MOSTAQBAL · ADMIN</p>
+        <p className="text-sm font-semibold text-[#52657E]">BASMA MOSTAQBAL · ADMIN</p>
         <h1 className="mt-2 text-3xl font-black">استيراد وتصدير العقارات</h1>
         <p className="mt-3 leading-7 text-slate-600">ارفع بيانات العقارات من Excel أو CSV، وارفع الصور منفصلة باستخدام كود العقار لربطها تلقائيًا.</p>
       </header>
       {error && <div role="alert" className="mb-4 flex gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"><AlertCircle size={18}/><span>{error}</span></div>}
-      {message && <div role="status" className="mb-4 flex gap-2 rounded-xl border border-[#DCD9F0] bg-white p-4 text-sm text-[#29245F]"><CheckCircle2 size={18}/><span>{message}</span></div>}
-      <section className="mb-6 rounded-2xl border border-[#E8E7F2] bg-white p-5 shadow-sm sm:p-7">
+      {message && <div role="status" className="mb-4 flex gap-2 rounded-xl border border-[#DCE4ED] bg-white p-4 text-sm text-[#071D49]"><CheckCircle2 size={18}/><span>{message}</span></div>}
+      <section className="mb-6 rounded-2xl border border-[#E5EAF0] bg-white p-5 shadow-sm sm:p-7">
         <h2 className="flex items-center gap-2 text-lg font-bold"><FileSpreadsheet size={20}/> 1. ملف البيانات</h2>
         <p className="mt-2 text-sm leading-6 text-slate-500">كل صف = عقار واحد. الأعمدة المطلوبة: code وtitle وprice وareaSqm. نزّل النموذج لتبدأ من ملف جاهز.</p>
         <label htmlFor="import-project" className="mt-4 block text-sm font-bold">المشروع المراد ربط الوحدات به <span className="text-red-600">*</span></label>
@@ -234,7 +234,7 @@ export default function AdminImportPage() {
           value={selectedProjectId}
           onChange={e => setSelectedProjectId(e.target.value)}
           disabled={projectsLoading || busy}
-          className="mt-2 block w-full rounded-xl border border-[#DCD9F0] bg-white px-4 py-3 text-sm outline-none focus:border-[#29245F] disabled:opacity-60"
+          className="mt-2 block w-full rounded-xl border border-[#DCE4ED] bg-white px-4 py-3 text-sm outline-none focus:border-[#071D49] disabled:opacity-60"
           required
         >
           <option value="">{projectsLoading ? "جارٍ تحميل المشروعات..." : "اختر المشروع"}</option>
@@ -247,23 +247,23 @@ export default function AdminImportPage() {
         {!projectsLoading && projects.length === 0 && <p className="mt-2 text-xs text-red-600">لم يتم العثور على مشروعات. أضف مشروعًا أولًا أو تحقق من صلاحية الأدمن.</p>}
         <input type="file" accept=".xlsx,.xls,.csv,text/csv" onChange={e => { setSheetFile(e.target.files?.[0] || null); setItems([]); setError(""); }} className="mt-4 block w-full text-sm"/>
         <div className="mt-4 flex flex-wrap gap-3">
-          <button onClick={downloadTemplate} type="button" className="rounded-xl border border-[#DCD9F0] px-4 py-3 font-bold">تنزيل نموذج Excel</button>
-          <button onClick={() => void readSheet()} type="button" disabled={!sheetFile || busy} className="inline-flex items-center gap-2 rounded-xl bg-[#29245F] px-5 py-3 font-bold text-white disabled:opacity-50"><UploadCloud size={17}/> قراءة ومعاينة الملف</button>
+          <button onClick={downloadTemplate} type="button" className="rounded-xl border border-[#DCE4ED] px-4 py-3 font-bold">تنزيل نموذج Excel</button>
+          <button onClick={() => void readSheet()} type="button" disabled={!sheetFile || busy} className="inline-flex items-center gap-2 rounded-xl bg-[#071D49] px-5 py-3 font-bold text-white disabled:opacity-50"><UploadCloud size={17}/> قراءة ومعاينة الملف</button>
         </div>
         {items.length > 0 && <p className="mt-3 text-sm font-bold">عدد العقارات الجاهزة للمراجعة: {items.length}</p>}
         {items.length > 0 && <div className="mt-3 overflow-x-auto"><table className="w-full text-right text-sm"><thead><tr className="border-b"><th className="p-2">الكود</th><th className="p-2">العقار</th><th className="p-2">المدينة</th><th className="p-2">السعر</th></tr></thead><tbody>{items.slice(0, 8).map((item, i) => <tr key={`${item.code}-${i}`} className="border-b border-slate-100"><td className="p-2">{String(item.code)}</td><td className="p-2">{String(item.title)}</td><td className="p-2">{String(item.city)}</td><td className="p-2">{String(item.price)}</td></tr>)}</tbody></table>{items.length > 8 && <p className="p-2 text-xs text-slate-500">تظهر أول 8 عقارات للمعاينة فقط.</p>}</div>}
       </section>
-      <section className="mb-6 rounded-2xl border border-[#E8E7F2] bg-white p-5 shadow-sm sm:p-7">
+      <section className="mb-6 rounded-2xl border border-[#E5EAF0] bg-white p-5 shadow-sm sm:p-7">
         <h2 className="flex items-center gap-2 text-lg font-bold"><Images size={20}/> 2. الصور (اختياري)</h2>
         <p className="mt-2 text-sm leading-6 text-slate-500">سمِّ الصور بالكود ثم علامتين سفليتين ورقم الصورة: BAS-001__1.jpg وBAS-001__2.jpg. الصيغ JPG وPNG وWEBP، بحد أقصى 5 ميجابايت للصورة.</p>
         <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => setImageFiles(Array.from(e.target.files || []))} className="mt-4 block w-full text-sm"/>
         <p className="mt-2 text-xs text-slate-500">تم اختيار {imageFiles.length} صورة. تُرفع الصور إلى Supabase قبل حفظ بيانات العقارات.</p>
       </section>
-      <section className="rounded-2xl border border-[#E8E7F2] bg-white p-5 shadow-sm sm:p-7">
+      <section className="rounded-2xl border border-[#E5EAF0] bg-white p-5 shadow-sm sm:p-7">
         <h2 className="text-lg font-bold">3. تنفيذ وتصدير</h2>
         <div className="mt-4 flex flex-wrap gap-3">
-          <button type="button" onClick={() => void uploadImagesAndImport()} disabled={busy || !items.length || !selectedProjectId || projectsLoading} className="rounded-xl bg-[#29245F] px-6 py-3 font-bold text-white disabled:opacity-50">{busy ? "جارٍ التنفيذ..." : "رفع الصور وحفظ العقارات"}</button>
-          <button type="button" onClick={() => void exportCsv()} disabled={busy} className="inline-flex items-center gap-2 rounded-xl border border-[#DCD9F0] px-5 py-3 font-bold disabled:opacity-50"><Download size={17}/> تصدير العقارات CSV</button>
+          <button type="button" onClick={() => void uploadImagesAndImport()} disabled={busy || !items.length || !selectedProjectId || projectsLoading} className="rounded-xl bg-[#071D49] px-6 py-3 font-bold text-white disabled:opacity-50">{busy ? "جارٍ التنفيذ..." : "رفع الصور وحفظ العقارات"}</button>
+          <button type="button" onClick={() => void exportCsv()} disabled={busy} className="inline-flex items-center gap-2 rounded-xl border border-[#DCE4ED] px-5 py-3 font-bold disabled:opacity-50"><Download size={17}/> تصدير العقارات CSV</button>
         </div>
         <p className="mt-3 text-sm text-slate-600">سيتم ربط كل الوحدات المستوردة بالمشروع المحدد أعلاه تلقائيًا.</p>
         <p className="mt-4 text-xs leading-5 text-slate-500">تنبيه: الاستيراد الحالي ينشئ عقارات جديدة ولا يحدّث العقارات الموجودة. تأكد من الأكواد قبل الحفظ. إذا فشل الحفظ بعد رفع الصور، لا تعِد رفع الصور قبل مراجعة النتيجة لتجنب الملفات المكررة.</p>
