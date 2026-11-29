@@ -53,3 +53,5 @@ test-units-query.cjs
 basma-server.env
 .env.production
 .env.development.local
+# Local Netlify folder
+.netlify

@@ -1,41 +1,49 @@
+
+import { lazy } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
 // Public Pages
-import HomePage from "../pages/HomePage";
-import AboutPage from "../pages/AboutPage";
-import ContactPage from "../pages/ContactPage";
-import ProjectsPage from "../pages/ProjectsPage";
-import PropertiesPage from "../pages/PropertiesPage";
-import PropertyDetailsPage from "../pages/PropertyDetailsPage";
-import ProjectDetailsPage from "../pages/ProjectDetailsPage";
-import RequestPropertyPage from "../pages/RequestPropertyPage";
-import NewsPage from "../pages/NewsPage";
-import NewsDetailPage from "../pages/NewsDetailPage";
-import PlaceholderPage from "../pages/PlaceholderPage";
+const HomePage = lazy(() => import("../pages/HomePage"));
+const AboutPage = lazy(() => import("../pages/AboutPage"));
+const ContactPage = lazy(() => import("../pages/ContactPage"));
+const ProjectsPage = lazy(() => import("../pages/ProjectsPage"));
+const PropertiesPage = lazy(() => import("../pages/PropertiesPage"));
+const PropertyDetailsPage = lazy(() => import("../pages/PropertyDetailsPage"));
+const ProjectDetailsPage = lazy(() => import("../pages/ProjectDetailsPage"));
+const RequestPropertyPage = lazy(() => import("../pages/RequestPropertyPage"));
+const NewsPage = lazy(() => import("../pages/NewsPage"));
+const NewsDetailPage = lazy(() => import("../pages/NewsDetailPage"));
+const PlaceholderPage = lazy(() => import("../pages/PlaceholderPage"));
 
-// Existing Admin Pages
-import AdminLoginPage from "../pages/AdminLoginPage";
-import AdminDashboardPage from "../pages/AdminDashboardPage";
-import AdminProjectsPage from "../pages/AdminProjectsPage";
-import AdminUnitsPage from "../pages/AdminUnitsPage";
-import AdminImportPage from "../pages/AdminImportPage";
-import AdminNewsPage from "../pages/AdminNewsPage";
-import AdminSocialPublishingPage from "../pages/AdminSocialPublishingPage";
-import AdminInquiriesPage from "../pages/AdminInquiriesPage";
-import MarketingAnalyticsPage from "../pages/MarketingAnalyticsPage";
-import MarketingCenterPage from "../pages/MarketingCenterPage";
+// Admin Pages
+const AdminLoginPage = lazy(() => import("../pages/AdminLoginPage"));
+const AdminDashboardPage = lazy(() => import("../pages/AdminDashboardPage"));
+const AdminProjectsPage = lazy(() => import("../pages/AdminProjectsPage"));
+const AdminUnitsPage = lazy(() => import("../pages/AdminUnitsPage"));
+const AdminImportPage = lazy(() => import("../pages/AdminImportPage"));
+const AdminNewsPage = lazy(() => import("../pages/AdminNewsPage"));
+const AdminSocialPublishingPage = lazy(() => import("../pages/AdminSocialPublishingPage"));
+const AdminInquiriesPage = lazy(() => import("../pages/AdminInquiriesPage"));
+const MarketingAnalyticsPage = lazy(() => import("../pages/MarketingAnalyticsPage"));
+const MarketingCenterPage = lazy(() => import("../pages/MarketingCenterPage"));
 
-// Existing Admin Protection
-import ProtectedAdminRoute from "../components/ProtectedAdminRoute";
+// Admin Protection
+const ProtectedAdminRoute = lazy(
+  () => import("../components/ProtectedAdminRoute")
+);
 
-// Separate ERP Pages and Protection
-import ErpLoginPage from "../pages/ErpLoginPage";
-import ErpChangePasswordPage from "../pages/ErpChangePasswordPage";
-import ErpDashboardPage from "../pages/ErpDashboardPage";
-import ErpUsersPage from "../pages/ErpUsersPage";
-import ErpContractsPage from "../pages/ErpContractsPage";
-import ErpFinancePage from "../pages/ErpFinancePage";
-import ProtectedErpRoute from "../components/ProtectedErpRoute";
+// ERP Pages
+const ErpLoginPage = lazy(() => import("../pages/ErpLoginPage"));
+const ErpChangePasswordPage = lazy(() => import("../pages/ErpChangePasswordPage"));
+const ErpDashboardPage = lazy(() => import("../pages/ErpDashboardPage"));
+const ErpUsersPage = lazy(() => import("../pages/ErpUsersPage"));
+const ErpContractsPage = lazy(() => import("../pages/ErpContractsPage"));
+const ErpFinancePage = lazy(() => import("../pages/ErpFinancePage"));
+
+// ERP Protection
+const ProtectedErpRoute = lazy(
+  () => import("../components/ProtectedErpRoute")
+);
 
 export const router = createBrowserRouter([
   // Main Website
@@ -50,10 +58,10 @@ export const router = createBrowserRouter([
   { path: "/news", element: <NewsPage /> },
   { path: "/news/:slug", element: <NewsDetailPage /> },
 
-  // Existing Admin Login
+  // Admin Login
   { path: "/admin/login", element: <AdminLoginPage /> },
 
-  // Existing Protected Admin Routes - kept separate from ERP
+  // Protected Admin Routes
   {
     element: <ProtectedAdminRoute />,
     children: [
@@ -70,10 +78,10 @@ export const router = createBrowserRouter([
     ],
   },
 
-  // ERP Login - intentionally public so users can authenticate
+  // ERP Login
   { path: "/erp/login", element: <ErpLoginPage /> },
 
-  // ERP routes - protected independently from the existing Admin portal
+  // Protected ERP Routes
   {
     element: <ProtectedErpRoute />,
     children: [
@@ -85,7 +93,7 @@ export const router = createBrowserRouter([
     ],
   },
 
-  // Placeholder Pages
+  // Placeholder
   {
     path: "/coming-soon",
     element: (
@@ -96,7 +104,7 @@ export const router = createBrowserRouter([
     ),
   },
 
-  // Redirect Unknown Routes
+  // Unknown Routes
   { path: "*", element: <Navigate to="/" replace /> },
 ]);
 
