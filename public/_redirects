@@ -1,2 +1,4 @@
+
 /sitemap.xml  https://basma-real-estate-api.onrender.com/sitemap.xml  200!
+/properties/* /.netlify/functions/property-seo?path=/properties/:splat 200
 /*            /index.html                                      200
