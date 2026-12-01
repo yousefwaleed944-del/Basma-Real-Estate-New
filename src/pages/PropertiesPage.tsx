@@ -35,7 +35,6 @@ const finishingOptions = [
   { value: "core-and-shell", label: "بدون تشطيب" },
   { value: "semi-finished", label: "نصف تشطيب" },
   { value: "finished", label: "تشطيب كامل" },
-  { value: "furnished", label: "مفروش" },
 ];
 
 const bedroomOptions = [
@@ -47,15 +46,95 @@ const bedroomOptions = [
 ];
 
 const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:4000").replace(/\/$/, "");
-type ApiUnit = { id: string; projectId?: string | null; title?: string | null; type: string; city: string; address?: string | null; description?: string | null; purpose?: string; price: number | string; areaSqm: number | string; bedrooms: number; bathrooms: number; images?: string[]; finishing?: string | null; installmentText?: string | null; available: boolean; featured?: boolean; createdAt: string };
-const mapUnit = (unit: ApiUnit): Property => ({
-  id: unit.id, projectId: unit.projectId || undefined, unitType: unit.type, title: unit.title || "وحدة عقارية", location: unit.city || "مصر", address: unit.address || undefined,
-  price: Number(unit.price), area: Number(unit.areaSqm), bedrooms: Number(unit.bedrooms || 0), bathrooms: Number(unit.bathrooms || 0),
-  image: unit.images?.[0] || "", images: unit.images || [], purpose: unit.purpose === "rent" ? "rent" : "sale",
-  type: ({ APARTMENT: "apartment", VILLA: "villa", DUPLEX: "duplex", PENTHOUSE: "penthouse", TOWNHOUSE: "townhouse", TWIN_HOUSE: "twin-house", RETAIL: "commercial", OFFICE: "commercial", CLINIC: "commercial", LAND: "land", STUDIO: "apartment" } as Record<string, Property["type"]>)[unit.type] || "apartment",
-  status: unit.available ? "available" : "sold", finishing: unit.finishing as Property["finishing"], paymentSystem: unit.installmentText ? "installments" : "cash",
-  paymentPlan: unit.installmentText || undefined, description: unit.description || undefined, featured: unit.featured || false, createdAt: unit.createdAt,
-});
+
+type ApiUnit = {
+  id: string;
+  projectId?: string | null;
+  title?: string | null;
+  type: string;
+  city: string;
+  address?: string | null;
+  description?: string | null;
+  purpose?: string | null;
+  rentalType?: string | null;
+  price: number | string;
+  areaSqm: number | string;
+  bedrooms: number;
+  bathrooms: number;
+  images?: string[];
+  finishing?: string | null;
+  installmentText?: string | null;
+  available: boolean;
+  featured?: boolean;
+  createdAt: string;
+};
+
+// The API/database may return enum values in uppercase or with underscores.
+const normalizeFinishing = (value?: string | null): Property["finishing"] => {
+  const normalized = String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/_/g, "-")
+    .replace(/\s+/g, "-");
+
+  const aliases: Record<string, NonNullable<Property["finishing"]>> = {
+    "core-and-shell": "core-and-shell",
+    "semi-finished": "semi-finished",
+    finished: "finished",
+    furnished: "furnished",
+  };
+
+  return aliases[normalized];
+};
+
+type PropertyWithRentalType = Property & { rentalType?: "FURNISHED" | "NEW_LAW" };
+
+const normalizeRentalType = (value?: string | null): PropertyWithRentalType["rentalType"] => {
+  const normalized = String(value || "").trim().toUpperCase().replace(/-/g, "_");
+  return normalized === "FURNISHED" || normalized === "NEW_LAW" ? normalized : undefined;
+};
+
+const mapUnit = (unit: ApiUnit): PropertyWithRentalType => {
+  const normalizedPurpose = String(unit.purpose || "sale").trim().toLowerCase();
+  const isRental = normalizedPurpose === "rent";
+
+  return {
+    id: unit.id,
+    projectId: unit.projectId || undefined,
+    unitType: unit.type,
+    title: unit.title || "وحدة عقارية",
+    location: unit.city || "مصر",
+    address: unit.address || undefined,
+    price: Number(unit.price),
+    area: Number(unit.areaSqm),
+    bedrooms: Number(unit.bedrooms || 0),
+    bathrooms: Number(unit.bathrooms || 0),
+    image: unit.images?.[0] || "",
+    images: unit.images || [],
+    purpose: isRental ? "rent" : "sale",
+    type: ({
+      APARTMENT: "apartment",
+      VILLA: "villa",
+      DUPLEX: "duplex",
+      PENTHOUSE: "penthouse",
+      TOWNHOUSE: "townhouse",
+      TWIN_HOUSE: "twin-house",
+      RETAIL: "commercial",
+      OFFICE: "commercial",
+      CLINIC: "commercial",
+      LAND: "land",
+      STUDIO: "apartment",
+    } as Record<string, Property["type"]>)[String(unit.type || "").toUpperCase()] || "apartment",
+    status: unit.available ? "available" : "sold",
+    finishing: normalizeFinishing(unit.finishing),
+    rentalType: isRental ? normalizeRentalType(unit.rentalType) : undefined,
+    paymentSystem: unit.installmentText ? "installments" : "cash",
+    paymentPlan: unit.installmentText || undefined,
+    description: unit.description || undefined,
+    featured: unit.featured || false,
+    createdAt: unit.createdAt,
+  };
+};
 
 export default function PropertiesPage() {
   const { language, direction, t } = useI18n();
@@ -85,7 +164,7 @@ export default function PropertiesPage() {
   const optionLabel = (label: string) =>
     isArabic ? label : optionTranslations[label] ?? label;
 
-  const [properties, setProperties] = useState<Property[]>([]);
+  const [properties, setProperties] = useState<PropertyWithRentalType[]>([]);
   const [loadingProperties, setLoadingProperties] = useState(true);
   const [loadError, setLoadError] = useState("");
   useEffect(() => { let active = true; fetch(`${API_BASE}/api/units`).then(async response => { const data = await response.json().catch(() => ({})) as { items?: ApiUnit[]; message?: string }; if (!response.ok) throw new Error(data.message || "تعذر تحميل العقارات."); return data.items || []; }).then(items => { if (active) setProperties(items.map(mapUnit)); }).catch(error => { if (active) setLoadError(error instanceof Error ? error.message : "تعذر تحميل العقارات."); }).finally(() => { if (active) setLoadingProperties(false); }); return () => { active = false; }; }, []);
@@ -94,7 +173,9 @@ export default function PropertiesPage() {
   const initialParams = new URLSearchParams(window.location.search);
   const initialPurpose = initialParams.get("purpose");
   const initialType = initialParams.get("type");
+  const initialRentalType = initialParams.get("rentalType") || "";
   const [purpose, setPurpose] = useState(initialPurpose === "sale" || initialPurpose === "rent" ? initialPurpose : "all");
+  const [rentalType, setRentalType] = useState(initialRentalType);
   const [city, setCity] = useState("");
   const [type, setType] = useState(initialType || "all");
   const [projectId, setProjectId] = useState(initialParams.get("projectId") || "");
@@ -163,6 +244,7 @@ export default function PropertiesPage() {
   const filteredProperties = useMemo(() => {
     const result = properties.filter((property) => {
       const matchesPurpose = purpose === "all" || property.purpose === purpose;
+      const matchesRentalType = !rentalType || property.rentalType === rentalType;
       const matchesCity = !city || property.location === city;
       const matchesType = type === "all" ||
         (type === "clinic" ? property.unitType === "CLINIC" :
@@ -189,6 +271,7 @@ export default function PropertiesPage() {
 
       return (
         matchesPurpose &&
+        matchesRentalType &&
         matchesCity &&
         matchesType &&
         matchesProject &&
@@ -212,7 +295,7 @@ export default function PropertiesPage() {
 
     return result;
   }, [
-    properties, purpose, city, type, project, projectId, stage, model, paymentSystem, finishing,
+    properties, purpose, rentalType, city, type, project, projectId, stage, model, paymentSystem, finishing,
     bedrooms, minPrice, maxPrice, minArea, maxArea, sort,
   ]);
 
@@ -220,13 +303,14 @@ export default function PropertiesPage() {
   const visibleProperties = filteredProperties.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   useEffect(() => { setCurrentPage(1); }, [
-    purpose, city, type, project, projectId, stage, model, paymentSystem, finishing,
+    purpose, rentalType, city, type, project, projectId, stage, model, paymentSystem, finishing,
     bedrooms, minPrice, maxPrice, minArea, maxArea, sort,
   ]);
 
   const resetFilters = () => {
     setCurrentPage(1);
     setPurpose("all");
+    setRentalType("");
     setCity("");
     setType("all");
     setProject("all");
@@ -289,12 +373,23 @@ export default function PropertiesPage() {
 
             <label className="text-sm font-semibold text-slate-600">
               {t('نوع العملية', 'Purpose')}
-              <select value={purpose} onChange={(event) => setPurpose(event.target.value)} className={fieldClass}>
+              <select value={purpose} onChange={(event) => { setPurpose(event.target.value); if (event.target.value !== "rent") setRentalType(""); }} className={fieldClass}>
                 <option value="all">{t('شراء أو إيجار', 'Buy or Rent')}</option>
                 <option value="sale">{t('شراء', 'Buy')}</option>
                 <option value="rent">{t('إيجار', 'Rent')}</option>
               </select>
             </label>
+
+            {purpose === "rent" && (
+              <label className="text-sm font-semibold text-slate-600">
+                {t('نوع الإيجار', 'Rental Type')}
+                <select value={rentalType} onChange={(event) => setRentalType(event.target.value)} className={fieldClass}>
+                  <option value="">{t('كل أنواع الإيجار', 'All rental types')}</option>
+                  <option value="FURNISHED">{t('إيجار مفروش', 'Furnished rental')}</option>
+                  <option value="NEW_LAW">{t('إيجار قانون جديد', 'New-law rental')}</option>
+                </select>
+              </label>
+            )}
 
             <label className="text-sm font-semibold text-slate-600">
               {t('المشروع', 'Project')}

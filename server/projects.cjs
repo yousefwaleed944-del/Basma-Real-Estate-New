@@ -225,6 +225,26 @@ function makeProjectsRouter({ prisma, requireAdmin }) {
       data.purpose = purpose;
     }
 
+    if (body.rentalType !== undefined) {
+      const rentalType = body.rentalType == null || body.rentalType === ''
+        ? null
+        : String(body.rentalType).trim().toUpperCase();
+
+      if (rentalType !== null && !['FURNISHED', 'NEW_LAW'].includes(rentalType)) {
+        throw new Error('Invalid rental type.');
+      }
+
+      data.rentalType = rentalType;
+    }
+
+    if (data.purpose === 'SALE') {
+      data.rentalType = null;
+    } else if (data.purpose === 'RENT' && data.rentalType === undefined && !partial) {
+      throw new Error('Rental type is required for rental units.');
+    } else if (data.purpose === 'RENT' && data.rentalType === undefined && partial) {
+      // Preserve the existing rental type when editing unrelated fields.
+    }
+
     if (!partial && !data.city) {
       data.city = 'القاهرة الجديدة';
     }
@@ -1024,7 +1044,7 @@ if (body.contacts !== undefined) {
       });
 
       const headers = [
-        'code', 'title', 'type', 'purpose', 'city', 'address',
+        'code', 'title', 'type', 'purpose', 'rentalType', 'city', 'address',
         'areaSqm', 'price', 'bedrooms', 'bathrooms', 'floor',
         'gardenSqm', 'roofSqm', 'downPayment', 'installmentText',
         'finishing', 'currency', 'description', 'available',

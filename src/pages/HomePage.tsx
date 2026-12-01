@@ -161,7 +161,7 @@ export default function HomePage() {
             <div className="max-w-4xl">
               <div className="mb-6 flex items-center gap-3 text-[10px] font-semibold tracking-[0.22em] text-white/75 sm:text-xs">
                 <span className="h-px w-10 bg-white/80" />
-                <span>FUTURE IMPRINT · REAL ESTATE</span>
+                <span>FIC-G | FUTURE IMPRINT· REAL ESTATE</span>
               </div>
 
               <h1 className="max-w-4xl text-[clamp(2.45rem,5.6vw,5.1rem)] font-semibold leading-[1.16] tracking-tight">

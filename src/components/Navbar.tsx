@@ -48,8 +48,8 @@ export default function Navbar() {
       children: [
         { ar: "للبيع كاش", en: "Cash sale", query: "purpose=sale&payment=cash" },
         { ar: "للبيع تقسيط", en: "Installment sale", query: "purpose=sale&payment=installments" },
-        { ar: "للإيجار قانون جديد", en: "New-law rental", query: "purpose=rent&finishing=finished" },
-        { ar: "للإيجار مفروش", en: "Furnished rental", query: "purpose=rent&finishing=furnished" },
+        { ar: "للإيجار قانون جديد", en: "New-law rental", query: "purpose=rent&rentalType=NEW_LAW" },
+        { ar: "للإيجار مفروش", en: "Furnished rental", query: "purpose=rent&rentalType=FURNISHED" },
       ],
     },
     {

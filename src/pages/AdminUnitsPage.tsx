@@ -5,10 +5,10 @@ import { ArrowRight, Building2, DoorOpen, RefreshCw, Save, ImagePlus, X, FileSpr
 const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:4000").replace(/\/$/, "");
 const TOKEN_KEY = "basma-admin-token";
 type UnitType = "APARTMENT" | "VILLA" | "TOWNHOUSE" | "TWIN_HOUSE" | "DUPLEX" | "PENTHOUSE" | "STUDIO" | "OFFICE" | "RETAIL" | "CLINIC" | "LAND" | "OTHER";
-type UnitRecord = { id: string; code?: string | null; title?: string | null; city: string; price: number | string; status?: "AVAILABLE" | "RESERVED" | "SOLD"; available?: boolean; projectId?: string | null; address?: string | null; description?: string | null; purpose?: string; type?: UnitType; bedrooms?: number | null; bathrooms?: number | null; areaSqm?: number | string; downPayment?: number | string | null; installmentText?: string | null; finishing?: string | null; paymentSystem?: string | null; installmentAmount?: number | string | null; installmentDurationMonths?: number | null; maintenanceFee?: number | string | null; garageFee?: number | string | null; deliveryDate?: string | null; contacts?: Array<{name?: string;phone?: string}>; images?: string[] };
+type UnitRecord = { id: string; code?: string | null; title?: string | null; city: string; price: number | string; status?: "AVAILABLE" | "RESERVED" | "SOLD"; available?: boolean; projectId?: string | null; address?: string | null; description?: string | null; purpose?: string; rentalType?: string | null; type?: UnitType; bedrooms?: number | null; bathrooms?: number | null; areaSqm?: number | string; downPayment?: number | string | null; installmentText?: string | null; finishing?: string | null; paymentSystem?: string | null; installmentAmount?: number | string | null; installmentDurationMonths?: number | null; maintenanceFee?: number | string | null; garageFee?: number | string | null; deliveryDate?: string | null; contacts?: Array<{name?: string;phone?: string}>; images?: string[] };
 type ProjectOption = { id: string; name: string };
-type UnitForm = { projectId: string; city: string; address: string; description: string; purpose: "sale" | "rent"; type: UnitType; code: string; title: string; bedrooms: string; bathrooms: string; areaSqm: string; price: string; downPayment: string; installmentText: string; finishing: string; paymentSystem: string; installmentAmount: string; installmentMonths: string; maintenanceFee: string; garageFee: string; deliveryDate: string; contactDetails: string; available: boolean };
-const emptyForm: UnitForm = { projectId: "", city: "", address: "", description: "", purpose: "sale", type: "APARTMENT", code: "", title: "", bedrooms: "", bathrooms: "", areaSqm: "", price: "", downPayment: "", installmentText: "", finishing: "", paymentSystem: "cash", installmentAmount: "", installmentMonths: "", maintenanceFee: "", garageFee: "", deliveryDate: "", contactDetails: "", available: true };
+type UnitForm = { projectId: string; city: string; address: string; description: string; purpose: "sale" | "rent"; rentalType: "" | "FURNISHED" | "NEW_LAW"; type: UnitType; code: string; title: string; bedrooms: string; bathrooms: string; areaSqm: string; price: string; downPayment: string; installmentText: string; finishing: string; paymentSystem: string; installmentAmount: string; installmentMonths: string; maintenanceFee: string; garageFee: string; deliveryDate: string; contactDetails: string; available: boolean };
+const emptyForm: UnitForm = { projectId: "", city: "", address: "", description: "", purpose: "sale", rentalType: "", type: "APARTMENT", code: "", title: "", bedrooms: "", bathrooms: "", areaSqm: "", price: "", downPayment: "", installmentText: "", finishing: "", paymentSystem: "cash", installmentAmount: "", installmentMonths: "", maintenanceFee: "", garageFee: "", deliveryDate: "", contactDetails: "", available: true };
 
 async function compressImage(file: File): Promise<Blob> {
   const bitmap = await createImageBitmap(file);
@@ -89,6 +89,7 @@ export default function AdminUnitsPage() {
       address: unit.address || "",
       description: unit.description || "",
       purpose: String(unit.purpose || "SALE").toLowerCase() === "rent" ? "rent" : "sale",
+      rentalType: unit.rentalType === "FURNISHED" || unit.rentalType === "NEW_LAW" ? unit.rentalType : "",
       type: unit.type || "APARTMENT",
       code: unit.code || "",
       title: unit.title || "",
@@ -179,6 +180,7 @@ export default function AdminUnitsPage() {
     try {
       const token = localStorage.getItem(TOKEN_KEY);
       if (!token) { logout(); return; }
+      if (form.purpose === "rent" && !form.rentalType) throw new Error("حدد نوع الإيجار: مفروش أو قانون جديد.");
       const uploadedImages = await Promise.all(images.map(async (file) => {
         const compressed = await compressImage(file);
         const upload = await fetch(`${API_BASE}/api/admin/storage/project-image`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "image/webp" }, body: compressed });
@@ -190,6 +192,7 @@ export default function AdminUnitsPage() {
       const payload = {
         projectId: form.projectId || null,
         city: form.city.trim(), address: form.address.trim() || undefined, description: form.description.trim() || undefined, purpose: form.purpose,
+        rentalType: form.purpose === "rent" ? form.rentalType : null,
         images: uploadedImages,
         type: form.type,
         code: form.code.trim() || undefined,
@@ -219,7 +222,7 @@ export default function AdminUnitsPage() {
       if (response.status === 401 || response.status === 403) { logout(); return; }
       if (!response.ok) throw new Error(data.message || "تعذر حفظ الوحدة العقارية.");
       setForm(emptyForm); setImages([]); setEditingUnitId(null);
-      setSuccess(editingUnitId ? "تم تحديث بيانات الوحدة بنجاح." : "تم حفظ الوحدة العقارية بنجاح، وستظهر في صفحة العقارات إذا كانت متاحة للبيع.");
+      setSuccess(editingUnitId ? "تم تحديث بيانات الوحدة بنجاح." : "تم حفظ الوحدة العقارية بنجاح، وستظهر في صفحة العقارات إذا كانت متاحة للعملاء.");
       await loadUnits();
     } catch (err) {
       setError(err instanceof Error ? err.message : "حدث خطأ أثناء حفظ الوحدة.");
@@ -297,8 +300,9 @@ export default function AdminUnitsPage() {
               <label className="text-sm font-semibold">المشروع (اختياري)<select value={form.projectId} onChange={e => setForm({ ...form, projectId: e.target.value })} className={inputClass}><option value="">وحدة مستقلة — بدون مشروع</option>{projects.map(project => <option key={project.id} value={project.id}>{project.name}</option>)}</select></label>
               <label className="text-sm font-semibold">المدينة / المنطقة *<input required value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} className={inputClass} placeholder="مثال: القاهرة الجديدة" /></label>
               <label className="text-sm font-semibold sm:col-span-2">العنوان التفصيلي<input value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} className={inputClass} placeholder="الحي، الشارع، علامة مميزة" /></label>
-              <label className="text-sm font-semibold">الغرض *<select value={form.purpose} onChange={e => setForm({ ...form, purpose: e.target.value as "sale" | "rent" })} className={inputClass}><option value="sale">للبيع</option><option value="rent">للإيجار</option></select></label>
-              <label className="text-sm font-semibold">نوع الوحدة *<select required value={form.type} onChange={e => setForm({ ...form, type: e.target.value as UnitType })} className={inputClass}><option value="APARTMENT">شقة</option><option value="VILLA">فيلا</option><option value="TOWNHOUSE">تاون هاوس</option><option value="TWIN_HOUSE">توين هاوس</option><option value="DUPLEX">دوبلكس</option><option value="PENTHOUSE">بنتهاوس</option><option value="STUDIO">استوديو</option><option value="OFFICE">مكتب</option><option value="RETAIL">محل تجاري</option><option value="CLINIC">عيادة</option><option value="LAND">أرض</option><option value="OTHER">أخرى</option></select></label>
+              <label className="text-sm font-semibold">الغرض *<select value={form.purpose} onChange={e => setForm({ ...form, purpose: e.target.value as "sale" | "rent", rentalType: e.target.value === "sale" ? "" : form.rentalType })} className={inputClass}><option value="sale">للبيع</option><option value="rent">للإيجار</option></select></label>
+              {form.purpose === "rent" && <label className="text-sm font-semibold">نوع الإيجار *<select required value={form.rentalType} onChange={e => setForm({ ...form, rentalType: e.target.value as UnitForm["rentalType"] })} className={inputClass}><option value="">اختر نوع الإيجار</option><option value="FURNISHED">إيجار مفروش</option><option value="NEW_LAW">إيجار قانون جديد</option></select></label>}
+               <label className="text-sm font-semibold">نوع الوحدة *<select required value={form.type} onChange={e => setForm({ ...form, type: e.target.value as UnitType })} className={inputClass}><option value="APARTMENT">شقة</option><option value="VILLA">فيلا</option><option value="TOWNHOUSE">تاون هاوس</option><option value="TWIN_HOUSE">توين هاوس</option><option value="DUPLEX">دوبلكس</option><option value="PENTHOUSE">بنتهاوس</option><option value="STUDIO">استوديو</option><option value="OFFICE">مكتب</option><option value="RETAIL">محل تجاري</option><option value="CLINIC">عيادة</option><option value="LAND">أرض</option><option value="OTHER">أخرى</option></select></label>
               <label className="text-sm font-semibold">اسم الوحدة<input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} className={inputClass} placeholder="مثال: شقة بالدور الثالث" /></label>
               <label className="text-sm font-semibold">كود الوحدة<input value={form.code} onChange={e => setForm({ ...form, code: e.target.value })} className={inputClass} placeholder="اختياري" /></label>
               <label className="text-sm font-semibold">المساحة بالمتر² *<input required type="number" min="0.01" step="0.01" value={form.areaSqm} onChange={e => setForm({ ...form, areaSqm: e.target.value })} className={inputClass} /></label>
@@ -321,7 +325,7 @@ export default function AdminUnitsPage() {
                 <p className="mt-2 text-xs text-gray-500">يتم ضغط الصور إلى WebP قبل الرفع، ورفعها بالتوازي لتقليل وقت الانتظار.</p>
                 {images.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{images.map((file, index) => <span key={`${file.name}-${index}`} className="inline-flex items-center gap-2 rounded-lg bg-[#FFFFFF] px-3 py-2 text-xs">{file.name}<button type="button" onClick={() => setImages(current => current.filter((_, i) => i !== index))} aria-label="حذف الصورة"><X size={14}/></button></span>)}</div>}
               </div>
-              <label className="flex items-center gap-3 text-sm font-semibold"><input type="checkbox" checked={form.available} onChange={e => setForm({ ...form, available: e.target.checked })} className="h-4 w-4 accent-[#071D49]" /> الوحدة متاحة للبيع</label>
+              <label className="flex items-center gap-3 text-sm font-semibold"><input type="checkbox" checked={form.available} onChange={e => setForm({ ...form, available: e.target.checked })} className="h-4 w-4 accent-[#071D49]" /> الوحدة متاحة للعملاء</label>
             </div>
             <div className="mt-7 flex flex-wrap justify-end gap-3 border-t border-gray-100 pt-5"><button type="button" onClick={() => { setForm(emptyForm); setImages([]); setEditingUnitId(null); setError(""); setSuccess(""); }} className="min-h-11 rounded-xl border border-gray-200 px-5 text-sm font-semibold text-gray-600 hover:bg-gray-50">مسح الحقول</button><button type="submit" disabled={saving || uploading || !form.city.trim()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#071D49] px-6 text-sm font-semibold text-white hover:bg-[#071D49] disabled:cursor-not-allowed disabled:opacity-60"><Save size={17} />{uploading ? "جارٍ ضغط ورفع الصور..." : saving ? "جارٍ الحفظ..." : editingUnitId ? "حفظ التعديلات" : "حفظ الوحدة العقارية"}</button></div>
           </>}

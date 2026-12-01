@@ -19,6 +19,11 @@ enum UnitPurpose {
   RENT
 }
 
+enum RentalType {
+  FURNISHED
+  NEW_LAW
+}
+
 enum UnitStatus {
   AVAILABLE
   RESERVED
@@ -103,6 +108,7 @@ model Unit {
   city                      String        @default("New Cairo")
   address                   String?
   purpose                   UnitPurpose   @default(SALE)
+  rentalType                RentalType?
   description               String?       @db.Text
   featured                  Boolean       @default(false)
   type                      UnitType      @default(APARTMENT)
