@@ -77,17 +77,18 @@ export default function ProjectDetailsPage() {
       setError("");
       setProject(null);
       try {
-        // نستخدم نفس endpoint العام الذي تعتمد عليه صفحة المشروعات.
-        const response = await fetch(`${API_BASE}/api/projects?page=1&limit=100`, {
-          signal: controller.signal,
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.message || "تعذر تحميل بيانات المشروع.");
-        const items: ApiProject[] = Array.isArray(data.items) ? data.items : [];
-        const found = items.find((item) =>
-          item.id === idOrSlug || item.slug === idOrSlug
+        // Fetch the requested published project directly by its ID or slug.
+        // This avoids searching only the first 100 projects from the listing endpoint.
+        const response = await fetch(
+          `${API_BASE}/api/projects/${encodeURIComponent(idOrSlug)}`,
+          { signal: controller.signal }
         );
-        if (!found || found.status !== "PUBLISHED") {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(data.message || "تعذر تحميل بيانات المشروع.");
+        }
+        const found: ApiProject = data;
+        if (!found?.id || found.status !== "PUBLISHED") {
           throw new Error("المشروع غير موجود أو غير منشور حاليًا.");
         }
         setProject(found);

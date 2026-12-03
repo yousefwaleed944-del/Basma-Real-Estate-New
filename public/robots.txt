@@ -5,3 +5,5 @@ Disallow: /admin/
 Disallow: /erp
 Disallow: /erp/
 Disallow: /api/
+
+Sitemap: https://fic-g.com/sitemap.xml

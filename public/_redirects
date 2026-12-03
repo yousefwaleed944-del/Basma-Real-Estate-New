@@ -1,5 +1,5 @@
-
 /api/* https://basma-real-estate-api.onrender.com/api/:splat 200!
 /sitemap.xml https://basma-real-estate-api.onrender.com/sitemap.xml 200!
 /properties/* /.netlify/functions/property-seo?path=/properties/:splat 200
+/projects/* /.netlify/functions/project-seo?path=/projects/:splat 200
 /* /index.html 200
