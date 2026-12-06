@@ -53,7 +53,7 @@ function requireAdmin(req, res, next) {
 app.use('/api/erp/auth', makeErpAuthRouter({ prisma }));
 app.use('/api/erp/contracts', makeErpContractsRouter({ prisma }));
 app.use('/api/erp/accounting', makeErpAccountingRouter({ prisma }));
-app.use('/api/erp/accounting', makeErpAccountingRouter({ prisma }));
+
 
 app.get('/api/health', async (_req, res) => {
   let database = 'not-configured';
