@@ -1,78 +1,130 @@
-# React + TypeScript + Vite
+# Basma Mostaqbal — Real Estate Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A bilingual real-estate marketing and management platform for **Basma Mostaqbal**, with a React frontend and an Express/PostgreSQL backend.
 
-Currently, two official plugins are available:
+## Live Website
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+https://fic-g.com/
 
-## React Compiler
+## Overview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The platform combines public real-estate discovery with internal tools for managing projects, units, inquiries, marketing activity, and ERP workflows.
 
-## Expanding the ESLint configuration
+## Main Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Public Website
+- Home, about, and contact pages
+- Projects listing and project details
+- Property listings and property details
+- Property request form
+- News listing and news details
+- Arabic/English interface support
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Admin & Marketing
+- Protected admin area
+- Project and unit management
+- Unit import and export workflows
+- News and inquiry management
+- Marketing center and analytics
+- Website event tracking and campaign attribution
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### ERP
+- Separate ERP sign-in and protected routes
+- User and role/permission foundations
+- Contracts and finance sections
+- Session tracking and audit-log data models
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Backend Integrations
+- Express API
+- PostgreSQL with Prisma ORM
+- 8X CRM lead lookup and synchronization
+- Optional Meta, WhatsApp, and Telegram integration settings
 
+## Technology Stack
+
+### Frontend
+- React 19
+- TypeScript
+- React Router 7
+- Vite 8
+- Tailwind CSS 4
+
+### Backend
+- Node.js
+- Express 4
+- PostgreSQL
+- Prisma 6
+- JSON Web Tokens for the legacy admin login
+- Cookie-based ERP sessions
+- Helmet, CORS, and express-rate-limit
+
+## Getting Started
+
+### Requirements
+
+- Node.js 20.19 or later (see backend setup guide)
+- PostgreSQL 15 or later
+- npm
+
+### Install dependencies
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Configure environment
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Copy `server/.env.example` to `server/.env`, then configure the database connection, frontend origin, and required secrets/integration credentials.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Never commit `server/.env` or expose production secrets.**
 
+### Generate Prisma Client and apply migrations
+
+```bash
+npm run db:generate
+npm run db:deploy
 ```
 
-## Backend foundation (phase 1)
-The Express API now includes a PostgreSQL + Prisma data model for developers, projects, multiple units per project, PDF import jobs, and audit logs. See [`docs/BACKEND-START.md`](docs/BACKEND-START.md) for setup and API routes. Create `server/.env` from `server/.env.example`, configure PostgreSQL, install dependencies, generate Prisma Client, and apply migrations before starting the API.
+For local schema development:
+
+```bash
+npm run db:migrate
+```
+
+### Run frontend and API
+
+```bash
+npm run dev:all
+```
+
+- Frontend: http://localhost:5173
+- API health check: http://localhost:4000/api/health
+
+### Other scripts
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run preview
+npm run dev:server
+npm run start:server
+npm run db:studio
+```
+
+## Backend Documentation
+
+See [docs/BACKEND-START.md](docs/BACKEND-START.md) for database setup, environment configuration, and the initial API documentation.
+
+## Security Notes
+
+- Keep environment files and credentials out of Git.
+- Use strong, unique production secrets.
+- Configure HTTPS, database backups, monitoring, and production rate limits before deployment.
+- Review access controls and integration permissions before enabling production workflows.
+
+## Author
+
+**Youssef Waleed Mokhtar**
+
+GitHub: https://github.com/yousefwaleed944-del
